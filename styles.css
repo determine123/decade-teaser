@@ -1,4 +1,4 @@
-/* 十年之后 · DECADE — promotional teaser styles */
+/* 坤年之后 · KUNYEAR — promotional teaser styles */
 
 :root {
   --bg: #111310;
@@ -74,13 +74,13 @@ button { font: inherit; }
 .brand-mark {
   display: inline-grid;
   place-items: center;
-  width: 34px;
+  width: 46px;
   height: 34px;
   border: 1px solid var(--sand);
-  border-radius: 50%;
+  border-radius: 999px;
   color: var(--sand);
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: 11px;
   font-weight: 700;
   line-height: 1;
 }
@@ -147,7 +147,7 @@ button { font: inherit; }
 
 .hero-art svg { width: 100%; height: auto; display: block; }
 
-.svg-age { font-family: Georgia, serif; font-size: 108px; font-weight: 700; letter-spacing: -0.06em; }
+.svg-age { font-family: Georgia, serif; font-size: 88px; font-weight: 700; letter-spacing: -0.06em; }
 .svg-age.ghost { fill: #f3efe4; fill-opacity: 0.22; }
 .svg-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.24em; }
 .svg-sprocket { opacity: 0.12; }
@@ -228,6 +228,8 @@ button { font: inherit; }
 .hero-stats dt { color: var(--ink-dim); font-size: 11px; letter-spacing: 0.08em; }
 .hero-stats dd { margin: 2px 0 0; font-family: var(--mono); font-size: 30px; font-weight: 700; line-height: 1.1; }
 .hero-stats dd span { font-family: var(--sans); font-size: 12px; font-weight: 400; margin-left: 3px; }
+
+.hero-note { margin: 14px 0 0; color: var(--sand); font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; }
 
 .hero-ticker {
   position: absolute;
@@ -323,7 +325,7 @@ button { font: inherit; }
 .age-chain span {
   display: inline-grid;
   place-items: center;
-  min-width: 36px;
+  min-width: 48px;
   height: 30px;
   padding: 0 7px;
   border: 1px solid var(--line-strong);
@@ -432,7 +434,7 @@ button { font: inherit; }
 .timeline-item .age {
   display: block;
   font-family: var(--mono);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
   color: var(--sand);
 }
