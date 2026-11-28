@@ -171,6 +171,18 @@
     return Math.max(0, Math.min(10, v));
   }
 
+  function adjustDelta(delta, c) {
+    var d = {};
+    var income = c.gdp >= 40000 ? 1.15 : (c.gdp <= 3000 ? 0.85 : 1);
+    Object.keys(delta).forEach(function (key) {
+      var v = delta[key];
+      if (key === "career" && c.youth > 15) v = v * 0.8;
+      if (key === "capital") v = v * income;
+      d[key] = Math.max(1, Math.round(v));
+    });
+    return d;
+  }
+
   function chips(state) {
     return '<div class="state-chips">' +
       '<span>事业 ' + state.career + '</span>' +
@@ -181,6 +193,7 @@
   }
 
   var randomBtn = document.getElementById("randomCountry");
+  var expHint = document.getElementById("expHint");
   var countryCard = document.getElementById("countryCard");
   var countryCode = document.getElementById("countryCode");
   var countryName = document.getElementById("countryName");
@@ -224,13 +237,15 @@
       "<div><dt>受教育年限</dt><dd>" + c.school + " 年</dd></div>" +
       "<div><dt>城市化率</dt><dd>" + c.urban + "%</dd></div>";
     countryFlavor.textContent = flavor(c) + " " + (c.youth > 15 ? "青年失业率偏高，起步阶段会更拥挤。" : "就业市场相对宽松，试错成本更低。");
+    if (expHint) expHint.textContent = "本局起点：" + c.name + "。点击按钮可重新随机。";
     countryCard.hidden = false;
   }
 
   function updateTrack() {
     var buttons = stageTrack.querySelectorAll("button");
     buttons.forEach(function (button, i) {
-      button.disabled = i > stageIndex;
+      button.disabled = true;
+      button.classList.toggle("is-locked", i > stageIndex);
       button.classList.toggle("is-current", i === stageIndex);
       button.classList.toggle("is-done", i < stageIndex);
     });
@@ -261,7 +276,7 @@
     var s = stages[stageIndex];
     var c = currentCountry;
     var label = s.options[index];
-    var delta = s.delta[index];
+    var delta = adjustDelta(s.delta[index], c);
 
     Object.keys(delta).forEach(function (key) {
       state[key] = clamp(state[key] + delta[key]);
@@ -271,7 +286,7 @@
     var buttons = expOptions.querySelectorAll("button");
     buttons.forEach(function (b) { b.disabled = true; });
 
-    var text = fill(s.outcomes[index], c) + " " + flavor(c);
+    var text = fill(s.outcomes[index], c) + " " + flavor(c) + " 本次所得已按" + c.name + "的收入与就业水平调整。";
     var isLast = stageIndex === stages.length - 1;
     expResult.innerHTML =
       "<strong>十年后 · " + (s.age + 10) + " 岁回访</strong>" +
@@ -303,7 +318,7 @@
 
     expReport.innerHTML =
       "<h3>人生回访报告 · " + c.name + "</h3>" +
-      "<p>你从 20 岁出发，走过了七个十年。起点是" + c.name + "，人均 GDP $" + c.gdp.toLocaleString() + "，青年失业率 " + c.youth + "%。</p>" +
+      "<p>你从 20 岁出发，走过桃李、而立、不惑、知命、花甲、古稀六个阶段。起点是" + c.name + "，人均 GDP $" + c.gdp.toLocaleString() + "，青年失业率 " + c.youth + "%。</p>" +
       '<p class="report-path">' + pathText + "</p>" +
       chips(state) +
       '<p class="report-note">「' + note + "」</p>" +
