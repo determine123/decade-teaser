@@ -327,6 +327,17 @@
   var state = { career: 1, relation: 1, capital: 1, happy: 1 };
   var path = [];
 
+  /* State carried over from the interest card: ?country=ISO3 */
+  var presetCode = "";
+  try {
+    if (typeof URLSearchParams !== "undefined") {
+      presetCode = (new URLSearchParams(location.search).get("country") || "").toUpperCase();
+    }
+  } catch (e) {
+    presetCode = "";
+  }
+  var presetUsed = false;
+
   /* Weighted by real annual births: more newborns, higher chance of being drawn. */
   function pickCountry() {
     var total = countries.reduce(function (sum, c) { return sum + (c.weight || 0); }, 0);
@@ -462,7 +473,13 @@
 
   function startLife() {
     if (!dataReady || !countries.length) return;
-    currentCountry = pickCountry();
+    var preset = null;
+    if (!presetUsed && presetCode) {
+      for (var i = 0; i < countries.length; i++) {
+        if (countries[i].code === presetCode) { preset = countries[i]; presetUsed = true; break; }
+      }
+    }
+    currentCountry = preset || pickCountry();
     stageIndex = 0;
     state = { career: 1, relation: 1, capital: 1, happy: 1 };
     path = [];
@@ -491,6 +508,16 @@
   initData(function () {
     if (expHint && !usingFallback) {
       expHint.textContent = "已载入 " + countries.length + " 国官方公开数据，按真实年出生人口加权随机。";
+    }
+    if (presetCode && !presetUsed) {
+      var found = false;
+      for (var i = 0; i < countries.length; i++) {
+        if (countries[i].code === presetCode) { found = true; break; }
+      }
+      if (found) {
+        startLife();
+        if (expHint) expHint.textContent = "已承接兴趣卡抽到的出生地：" + currentCountry.name + "。点击按钮可重新随机。";
+      }
     }
   });
 

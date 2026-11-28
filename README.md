@@ -4,6 +4,10 @@
 
 在线预览：https://determine123.github.io/decade-teaser/
 
+抖音兴趣卡预览：https://determine123.github.io/decade-teaser/card.html
+
+兴趣卡遵循平台规范：标题「人生十年」4 字、行动点「开启人生」4 字、一个核心互动、三步内闭环；抽到的出生地通过 `?country=ISO3` 传递到落地页，状态连续。
+
 ## 核心体验
 
 - 按真实年出生人口加权，从 **217 个国家/地区**中随机分配起点
