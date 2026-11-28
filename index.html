@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>十年之后 · DECADE — 从十八岁开始的人生回访</title>
+  <meta name="description" content="十年之后 DECADE：一款纪录片风格的跨国人生模拟。不同国家的高中毕业生，从十八岁开始，每十年做出一次人生选择，并在十年后接受回访访谈。" />
+  <meta name="theme-color" content="#111210" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="十年之后 首页">
+      <span class="brand-mark">10</span>
+      <span class="brand-name">十年之后</span>
+      <span class="brand-en">DECADE</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="#inspiration">缘起</a>
+      <a href="#how">玩法</a>
+      <a href="#timeline">回访年表</a>
+      <a href="#cohort">人物</a>
+      <a href="#submit">参赛信息</a>
+    </nav>
+    <a class="header-cta" href="#submit">提交作品</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 900 620" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1d211d" />
+              <stop offset="100%" stop-color="#0d0f0d" />
+            </linearGradient>
+            <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e7b98f" stop-opacity=".55" />
+              <stop offset="100%" stop-color="#e7b98f" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <rect width="900" height="620" fill="url(#bg)" />
+          <circle cx="450" cy="290" r="230" fill="url(#glow)" opacity=".35" />
+          <g stroke="#f3efe4" stroke-opacity=".08" fill="none">
+            <circle cx="450" cy="290" r="150" />
+            <circle cx="450" cy="290" r="205" />
+            <circle cx="450" cy="290" r="262" />
+            <path d="M450 28v524M188 290h524" />
+          </g>
+          <g fill="#f3efe4" fill-opacity=".9">
+            <text x="450" y="196" text-anchor="middle" class="svg-age">18</text>
+            <text x="450" y="392" text-anchor="middle" class="svg-age ghost">68</text>
+          </g>
+          <g fill="#c96245">
+            <circle cx="450" cy="290" r="5" />
+            <circle cx="285" cy="290" r="3" />
+            <circle cx="615" cy="290" r="3" />
+          </g>
+          <g fill="#f3efe4" fill-opacity=".55" class="svg-label">
+            <text x="450" y="52" text-anchor="middle">EVERY TEN YEARS · 一次回访</text>
+            <text x="450" y="574" text-anchor="middle">THE SAME QUESTION, DIFFERENT LIVES</text>
+          </g>
+          <g class="svg-silhouettes" fill="#0b0c0b" stroke="#e7b98f" stroke-opacity=".35">
+            <path d="M120 620c0-70 24-112 58-112s58 42 58 112z" />
+            <circle cx="178" cy="476" r="30" />
+            <path d="M270 620c0-64 22-102 54-102s54 38 54 102z" />
+            <circle cx="324" cy="488" r="27" />
+            <path d="M522 620c0-64 22-102 54-102s54 38 54 102z" />
+            <circle cx="576" cy="488" r="27" />
+            <path d="M664 620c0-70 24-112 58-112s58 42 58 112z" />
+            <circle cx="722" cy="476" r="30" />
+          </g>
+          <g fill="#f3efe4" fill-opacity=".25" class="svg-sprocket">
+            <rect x="0" y="0" width="900" height="20" />
+            <rect x="0" y="600" width="900" height="20" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-content">
+        <p class="eyebrow"><span class="dot"></span> 纪录片式人生模拟 · 宣传版 TEASER</p>
+        <h1 id="hero-title">十年<span>之后</span></h1>
+        <p class="hero-lead">如果从十八岁开始，<br />每十年回访一次人生。</p>
+        <p class="hero-copy">来自不同国家的高中毕业生，在同一道题目前做出选择。十年后，镜头重新架起——听听他们当年的梦想，看看他们真正过上的生活。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demo">开启我的第一个十年 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#inspiration">了解项目</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>国家 / 地区</dt><dd>06</dd></div>
+          <div><dt>主人公</dt><dd>06</dd></div>
+          <div><dt>回访节点</dt><dd>06</dd></div>
+          <div><dt>人生跨度</dt><dd>50<span>年</span></dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-ticker" aria-live="polite">
+        <span class="pulse" aria-hidden="true"></span>
+        <span id="tickerText">此刻，有 1,024 个十八岁正站在人生的第一个路口</span>
+      </div>
+    </section>
+
+    <!-- INSPIRATION -->
+    <section id="inspiration" class="section section-inspiration">
+      <div class="section-head reveal">
+        <span class="index">01 / 缘起</span>
+        <h2>向《人生七年》致敬，<br />但把镜头交给全世界</h2>
+        <p>1964 年，迈克尔·艾普特记录了 14 位英国七岁儿童的生活，此后每七年回访一次，跨越 63 年。他想验证一个假设：社会阶层是否早已写定命运。</p>
+      </div>
+
+      <div class="compare-grid reveal">
+        <article class="compare-card">
+          <span class="tag">原作 · 1964</span>
+          <h3>人生七年</h3>
+          <p>14 位英国儿童，从 7 岁到 63 岁。每七年一集，在 ITV 与 BBC 播出。问题始终是：你快乐吗？你成为了你想成为的人吗？</p>
+          <div class="age-chain"><span>7</span><span>14</span><span>21</span><span>28</span><span>35</span><span>42</span><span>49</span><span>56</span><span>63</span></div>
+        </article>
+        <div class="compare-arrow" aria-hidden="true">→</div>
+        <article class="compare-card compare-card-accent">
+          <span class="tag">本作 · 2026</span>
+          <h3>十年之后</h3>
+          <p>不同国家的高中毕业生，从 18 岁开始。每十年一次人生抉择，每十年一次纪录片式回访。问题变成：在给定的起点上，你的选择把你带去了哪里？</p>
+          <div class="age-chain"><span>18</span><span>28</span><span>38</span><span>48</span><span>58</span><span>68</span></div>
+        </article>
+      </div>
+      <p class="footnote reveal">系列曾入选英国第四台「最伟大的 50 部纪录片」，并获英国电影学院奖与金卫星奖提名。美国、日本、南非等地拍摄了本土版本。</p>
+    </section>
+
+    <!-- HOW -->
+    <section id="how" class="section section-how">
+      <div class="section-head reveal">
+        <span class="index">02 / 玩法</span>
+        <h2>每十年，<br />回答一次人生</h2>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <span class="step-num">01</span>
+          <h3>接受你的起点</h3>
+          <p>随机落在某个国家与家庭。语言、教育机会、城市、父母的期待——这些没法选，却决定了你手里有什么牌。</p>
+        </article>
+        <article class="step reveal">
+          <span class="step-num">02</span>
+          <h3>做出十年选择</h3>
+          <p>学业与职业、留在故乡还是远行、要不要为一个人改变计划。每个选择都会留下痕迹，并改写下一个十年的选项。</p>
+        </article>
+        <article class="step reveal">
+          <span class="step-num">03</span>
+          <h3>十年后接受回访</h3>
+          <p>镜头再次出现。你被问到同样的问题：你想成为谁？你现在是谁？回答会被存档，成为下一段人生的旁白。</p>
+        </article>
+      </div>
+
+      <div class="demo reveal" id="demo">
+        <div class="demo-head">
+          <span class="demo-label">宣传版试玩 · YOUR FIRST DECADE</span>
+          <span class="demo-age" id="demoAge">18 岁 · 毕业这一年</span>
+        </div>
+        <p class="demo-origin" id="demoOrigin">你的起点：中国 · 杭州</p>
+        <p class="demo-question" id="demoQuestion">大学专业、故乡还是远方——你先选哪一个？</p>
+        <div class="demo-options" id="demoOptions">
+          <button type="button" data-choice="0">留在家乡，读本地大学</button>
+          <button type="button" data-choice="1">去陌生城市，赌一个机会</button>
+          <button type="button" data-choice="2">先工作一年，再想清楚</button>
+        </div>
+        <div class="demo-result" id="demoResult" aria-live="polite" hidden></div>
+        <button type="button" class="demo-reset" id="demoReset">换一个人生</button>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="timeline" class="section section-timeline">
+      <div class="section-head reveal">
+        <span class="index">03 / 回访年表</span>
+        <h2>六个十年，<br />同一个问题</h2>
+        <p>「你现在过的，是十八岁那年想要的生活吗？」</p>
+      </div>
+      <div class="timeline reveal">
+        <div class="timeline-line" aria-hidden="true"></div>
+        <ol class="timeline-list">
+          <li class="timeline-item up"><span class="age">18</span><div class="bubble"><strong>毕业</strong><p>你以为人生是道选择题。</p></div></li>
+          <li class="timeline-item down"><span class="age">28</span><div class="bubble"><strong>第一个十年</strong><p>理想和房租，哪个先到？</p></div></li>
+          <li class="timeline-item up"><span class="age">38</span><div class="bubble"><strong>第二个十年</strong><p>你开始理解父母那句话。</p></div></li>
+          <li class="timeline-item down"><span class="age">48</span><div class="bubble"><strong>第三个十年</strong><p>有些门关了，有些窗开了。</p></div></li>
+          <li class="timeline-item up"><span class="age">58</span><div class="bubble"><strong>第四个十年</strong><p>孩子走向你当年的路口。</p></div></li>
+          <li class="timeline-item down"><span class="age">68</span><div class="bubble"><strong>第五个十年</strong><p>如果重来，你还会这样选吗？</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- COHORT -->
+    <section id="cohort" class="section section-cohort">
+      <div class="section-head reveal">
+        <span class="index">04 / 人物</span>
+        <h2>同一年毕业，<br />不同的世界</h2>
+        <p>以下人物与台词为宣传版虚构示例，用于展示产品形态。</p>
+      </div>
+      <div class="cohort-grid">
+        <article class="person reveal">
+          <div class="portrait"><span>林</span><small>CHN</small></div>
+          <h3>林澈 <span>中国 · 杭州</span></h3>
+          <blockquote>“我想做一档能让人哭出来的纪录片。”</blockquote>
+          <p class="person-meta">18 岁 · 重点高中理科班</p>
+        </article>
+        <article class="person reveal">
+          <div class="portrait"><span>阳</span><small>JPN</small></div>
+          <h3>佐藤阳菜 <span>日本 · 京都</span></h3>
+          <blockquote>“我想开一间只卖早上面包的店。”</blockquote>
+          <p class="person-meta">18 岁 · 美术高中</p>
+        </article>
+        <article class="person reveal">
+          <div class="portrait"><span>M</span><small>USA</small></div>
+          <h3>Maya Reed <span>美国 · 底特律</span></h3>
+          <blockquote>“我要成为第一个拿到全额奖学金的人。”</blockquote>
+          <p class="person-meta">18 岁 · 社区高中</p>
+        </article>
+        <article class="person reveal">
+          <div class="portrait"><span>A</span><small>IND</small></div>
+          <h3>Aarav Nair <span>印度 · 班加罗尔</span></h3>
+          <blockquote>“写代码能让我离家最近的地方也变远。”</blockquote>
+          <p class="person-meta">18 岁 · 理工预科</p>
+        </article>
+        <article class="person reveal">
+          <div class="portrait"><span>B</span><small>BRA</small></div>
+          <h3>Beatriz Lima <span>巴西 · 累西腓</span></h3>
+          <blockquote>“我想证明海边长大的孩子也能进天文台。”</blockquote>
+          <p class="person-meta">18 岁 · 公立高中</p>
+        </article>
+        <article class="person reveal">
+          <div class="portrait"><span>K</span><small>KEN</small></div>
+          <h3>Kiptoo Eli <span>肯尼亚 · 纳库鲁</span></h3>
+          <blockquote>“先让家人吃饱，再谈我想做什么。”</blockquote>
+          <p class="person-meta">18 岁 · 乡村中学</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- VOICES -->
+    <section id="voices" class="section section-voices">
+      <div class="voices-wrap reveal">
+        <div class="voices-head">
+          <span class="index">05 / 一次回访</span>
+          <span class="voices-id">访谈记录 NO.03 · 林澈 · 中国</span>
+        </div>
+        <h2>十年后，<br />镜头问了同一句话</h2>
+        <div class="qa"><span class="qa-age">18 岁</span><p>我想拍那种让人看完沉默很久的片子。可能很穷，但我愿意。</p></div>
+        <div class="qa"><span class="qa-age">28 岁</span><p>我在做广告分镜。客户说要「更开心一点」。我还没想好该怎么回答你。</p></div>
+        <div class="qa"><span class="qa-age">38 岁</span><p>去年我终于拍完了那部片子。没人看，但我剪完最后一帧时哭了。也许这就是答案。</p></div>
+        <p class="voices-note">每一次回答都会成为下一段人生的旁白。</p>
+      </div>
+    </section>
+
+    <!-- SUBMIT -->
+    <section id="submit" class="section section-submit">
+      <div class="submit-panel reveal">
+        <span class="badge">抖音 AI 创变者计划 · 作品提交提醒</span>
+        <h2>距离提交截止</h2>
+        <div class="countdown" id="countdown" aria-live="polite">
+          <div><strong id="cdDays">--</strong><span>天</span></div>
+          <div><strong id="cdHours">--</strong><span>时</span></div>
+          <div><strong id="cdMins">--</strong><span>分</span></div>
+          <div><strong id="cdSecs">--</strong><span>秒</span></div>
+        </div>
+        <p class="deadline">2026 年 12 月 10 日 23:59（GMT+8）</p>
+
+        <div class="rules">
+          <div><span>01</span><p>一件作品，一份问卷。一人可提交多件，件数不限。</p></div>
+          <div><span>02</span><p>先在 AI 工坊发布并通过审核，再填写问卷；问卷是唯一提交入口。</p></div>
+          <div><span>03</span><p>尚未报名需先完成报名，人工开通创作白名单约需 24 小时。</p></div>
+          <div><span>04</span><p>遇到问题请加入答疑群，提问附问题描述与截图。</p></div>
+        </div>
+
+        <div class="submit-links">
+          <a class="btn btn-primary" href="https://v2mg.cn/UKg9h-SJu2E/" target="_blank" rel="noopener">提交作品问卷</a>
+          <a class="btn btn-ghost" href="https://v2ig.cn/bjb1hQHtFrg" target="_blank" rel="noopener">官方参与指南</a>
+          <a class="btn btn-ghost" href="https://wj.toutiao.com/q/v2/7696405084872441865/58b9PO83/fd70/#/" target="_blank" rel="noopener">活动报名</a>
+          <a class="btn btn-ghost" href="https://v2mg.cn/CW7hy0dNfFo/" target="_blank" rel="noopener">传播奖提交</a>
+          <a class="btn btn-ghost" href="https://v2mg.cn/O3CZ-slN1xU/" target="_blank" rel="noopener">答疑群</a>
+          <a class="btn btn-ghost" href="https://bytedance.feishuapp.com/app/app_17hscq8f932" target="_blank" rel="noopener">学校群聊</a>
+        </div>
+        <p class="submit-note">本页面为作品宣传版（Teaser），完整模拟玩法正在开发中。请尽早发布并通过审核，为修改留出时间。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand"><span class="brand-mark">10</span><span>十年之后 · DECADE</span></div>
+    <p>从十八岁开始，每十年回望一次。人物、访谈与数据均为演示内容。</p>
+    <p class="footer-meta">GitHub Pages · 宣传版 v0.1 · 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
