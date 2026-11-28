@@ -203,7 +203,7 @@
         <article class="step reveal">
           <span class="step-num">01</span>
           <h3>随机你的国家</h3>
-          <p>按全球人口加权，随机落在某个国家。人口、人均 GDP、青年失业率、受教育年限与城市化率，都会成为这一局的初始条件。</p>
+          <p>按 217 国真实年出生人口加权，随机落在某个国家。人口结构、人均 GDP、预期寿命、受教育年限与生活满意度，都会成为这一局的初始条件。</p>
         </article>
         <article class="step reveal">
           <span class="step-num">02</span>
@@ -249,19 +249,19 @@
       <div class="section-head reveal">
         <span class="index">05 / 互动体验</span>
         <h2>随机一个国家，<br />把七个十年活一遍</h2>
-        <p>结合全球数据随机分配起点。从 20 岁出发，每个十年做一次选择；国家的经济、教育、就业与社会结构，会改写你能选什么，以及选完之后发生什么。</p>
+        <p>接入 World Bank / WHO / Our World in Data 的 217 国官方公开数据，按真实年出生人口加权随机分配起点。从 20 岁出发，每个十年做一次选择；各国的收入、教育、寿命、生育与生活满意度，会改写你能选什么，以及选完之后发生什么。</p>
       </div>
 
       <div class="experience reveal">
         <div class="exp-toolbar">
           <button type="button" class="btn btn-primary" id="randomCountry">随机一个国家</button>
-          <span class="exp-hint">按全球人口加权随机，人口越多，落到的概率越高。</span>
+          <span class="exp-hint" id="expHint">数据：217 国官方公开统计，按真实年出生人口加权随机，年出生人口越多，落到的概率越高。</span>
         </div>
 
         <div class="country-card" id="countryCard" hidden>
           <div class="country-head">
             <span class="country-code" id="countryCode">CHN</span>
-            <div><h3 id="countryName">中国</h3><p id="countryRegion">东亚 · 发展中国家</p></div>
+            <div><h3 id="countryName">正在载入国家数据…</h3><p id="countryRegion">World Bank / WHO / OWID · 217 国</p></div>
           </div>
           <dl class="country-stats" id="countryStats"></dl>
           <p class="country-flavor" id="countryFlavor"></p>
@@ -378,17 +378,19 @@
           <a class="btn btn-ghost" href="https://v2mg.cn/O3CZ-slN1xU/" target="_blank" rel="noopener">答疑群</a>
           <a class="btn btn-ghost" href="https://bytedance.feishuapp.com/app/app_17hscq8f932" target="_blank" rel="noopener">学校群聊</a>
         </div>
-        <p class="submit-note">交互体验使用近似全球统计数据，人物与结果均为演示内容。请尽早发布并通过审核，为修改留出时间。</p>
+        <p class="submit-note">交互体验使用 World Bank Open Data（CC BY-4.0）、WHO GHO 与 Our World in Data 官方公开统计数据，人物与结果均为演示内容。请尽早发布并通过审核，为修改留出时间。</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-brand"><span class="brand-mark">10</span><span>人生十年 · THE DEFINING DECADE</span></div>
-    <p>从志学之年到古稀之年，每十年回望一次。人物、访谈与数据均为演示内容。</p>
-    <p class="footer-meta">GitHub Pages · 交互体验版 v0.4 · 2026</p>
+    <p>从志学之年到古稀之年，每十年回望一次。国家数据来自官方公开统计，人物、访谈与模拟结果均为演示内容。</p>
+    <p class="footer-meta">GitHub Pages · 交互体验版 v0.5 · 2026 · <a href="assets/countries_master.json" target="_blank" rel="noopener">查看原始数据</a></p>
   </footer>
 
+  <script src="data/countries.js"></script>
+  <script src="assets/countries_master.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
