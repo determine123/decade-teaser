@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>坤年之后 · KUNYEAR — 从十八岁开始的人生回访</title>
-  <meta name="description" content="坤年之后 KUNYEAR：一款纪录片风格的跨国人生模拟。不同国家的高中毕业生，从十八岁开始，每坤年（两年半）做出一次人生选择，并在坤年后接受回访访谈。" />
-  <meta name="theme-color" content="#111210" />
+  <title>人生十年 · THE DEFINING DECADE — 不可辜负的 20 岁到 30 岁</title>
+  <meta name="description" content="人生十年：一款纪录片式跨国人生模拟。以梅格·杰伊《人生十年：不可辜负的20岁到30岁》为灵感，从 20 岁出发，在 30 岁接受第一次回访，看二十几岁的选择如何写进往后的人生。" />
+  <meta name="theme-color" content="#f5f4ef" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
 
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="坤年之后 首页">
-      <span class="brand-mark">2.5</span>
-      <span class="brand-name">坤年之后</span>
-      <span class="brand-en">KUNYEAR</span>
+    <a class="brand" href="#top" aria-label="人生十年 首页">
+      <span class="brand-mark">10</span>
+      <span class="brand-name">人生十年</span>
+      <span class="brand-en">THE DEFINING DECADE</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="#inspiration">缘起</a>
+      <a href="#defining">定义期</a>
       <a href="#how">玩法</a>
       <a href="#timeline">回访年表</a>
       <a href="#cohort">人物</a>
@@ -34,36 +35,36 @@
         <svg viewBox="0 0 900 620" role="img" aria-hidden="true">
           <defs>
             <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#1d211d" />
-              <stop offset="100%" stop-color="#0d0f0d" />
+              <stop offset="0%" stop-color="#eef0ea" />
+              <stop offset="100%" stop-color="#e3e5dd" />
             </linearGradient>
-            <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#e7b98f" stop-opacity=".55" />
-              <stop offset="100%" stop-color="#e7b98f" stop-opacity="0" />
-            </linearGradient>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#24409b" stop-opacity=".18" />
+              <stop offset="100%" stop-color="#24409b" stop-opacity="0" />
+            </radialGradient>
           </defs>
           <rect width="900" height="620" fill="url(#bg)" />
-          <circle cx="450" cy="290" r="230" fill="url(#glow)" opacity=".35" />
-          <g stroke="#f3efe4" stroke-opacity=".08" fill="none">
+          <circle cx="450" cy="290" r="240" fill="url(#glow)" />
+          <g stroke="#24409b" stroke-opacity=".16" fill="none">
             <circle cx="450" cy="290" r="150" />
             <circle cx="450" cy="290" r="205" />
             <circle cx="450" cy="290" r="262" />
             <path d="M450 28v524M188 290h524" />
           </g>
-          <g fill="#f3efe4" fill-opacity=".9">
-            <text x="450" y="196" text-anchor="middle" class="svg-age">18</text>
-            <text x="450" y="392" text-anchor="middle" class="svg-age ghost">30.5</text>
+          <g fill="#24409b">
+            <text x="450" y="196" text-anchor="middle" class="svg-age">20</text>
+            <text x="450" y="392" text-anchor="middle" class="svg-age ghost">30</text>
           </g>
-          <g fill="#c96245">
+          <g fill="#c4553c">
             <circle cx="450" cy="290" r="5" />
             <circle cx="285" cy="290" r="3" />
             <circle cx="615" cy="290" r="3" />
           </g>
-          <g fill="#f3efe4" fill-opacity=".55" class="svg-label">
-            <text x="450" y="52" text-anchor="middle">EVERY KUN-YEAR · 一次回访</text>
+          <g fill="#24409b" fill-opacity=".65" class="svg-label">
+            <text x="450" y="52" text-anchor="middle">THE DEFINING DECADE · 20 → 30</text>
             <text x="450" y="574" text-anchor="middle">THE SAME QUESTION, DIFFERENT LIVES</text>
           </g>
-          <g class="svg-silhouettes" fill="#0b0c0b" stroke="#e7b98f" stroke-opacity=".35">
+          <g class="svg-silhouettes" fill="#d8dce8" stroke="#24409b" stroke-opacity=".35">
             <path d="M120 620c0-70 24-112 58-112s58 42 58 112z" />
             <circle cx="178" cy="476" r="30" />
             <path d="M270 620c0-64 22-102 54-102s54 38 54 102z" />
@@ -73,7 +74,7 @@
             <path d="M664 620c0-70 24-112 58-112s58 42 58 112z" />
             <circle cx="722" cy="476" r="30" />
           </g>
-          <g fill="#f3efe4" fill-opacity=".25" class="svg-sprocket">
+          <g fill="#24409b" fill-opacity=".08" class="svg-sprocket">
             <rect x="0" y="0" width="900" height="20" />
             <rect x="0" y="600" width="900" height="20" />
           </g>
@@ -82,25 +83,25 @@
 
       <div class="hero-content">
         <p class="eyebrow"><span class="dot"></span> 纪录片式人生模拟 · 宣传版 TEASER</p>
-        <h1 id="hero-title">坤年<span>之后</span></h1>
-        <p class="hero-lead">如果从十八岁开始，<br />每坤年回访一次人生。</p>
-        <p class="hero-copy">来自不同国家的高中毕业生，在同一道题目前做出选择。两年半后，镜头重新架起——听听他们当年的梦想，看看他们真正过上的生活。</p>
+        <h1 id="hero-title">人生十年</h1>
+        <p class="hero-lead">不可辜负的<br />20 岁到 30 岁</p>
+        <p class="hero-copy">二十多岁不是人生的缓冲期，而是定义期。大脑、性格、事业与关系都在这十年里被重塑。来自不同国家的年轻人从 20 岁出发，在 30 岁接受第一次回访——看看当年的选择，如何写进了往后的人生。</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#demo">开启我的第一个坤年 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href="#demo">开启我的定义十年 <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#inspiration">了解项目</a>
         </div>
         <dl class="hero-stats">
-          <div><dt>国家 / 地区</dt><dd>06</dd></div>
-          <div><dt>主人公</dt><dd>06</dd></div>
+          <div><dt>起点</dt><dd>20<span>岁</span></dd></div>
+          <div><dt>关键十年</dt><dd>20-30</dd></div>
+          <div><dt>回访间隔</dt><dd>10<span>年</span></dd></div>
           <div><dt>回访节点</dt><dd>06</dd></div>
-          <div><dt>人生跨度</dt><dd>12.5<span>年</span></dd></div>
         </dl>
-        <p class="hero-note">一坤年 = 两年半；四个坤年，才等于过去的一个十年。</p>
+        <p class="hero-note">灵感来自梅格·杰伊《人生十年：不可辜负的20岁到30岁》与《人生七年》的回访结构。</p>
       </div>
 
       <div class="hero-ticker" aria-live="polite">
         <span class="pulse" aria-hidden="true"></span>
-        <span id="tickerText">此刻，有 1,024 个十八岁正站在人生的第一个路口</span>
+        <span id="tickerText">此刻，有 1,024 个二十岁的人正站在定义期的入口</span>
       </div>
     </section>
 
@@ -108,8 +109,8 @@
     <section id="inspiration" class="section section-inspiration">
       <div class="section-head reveal">
         <span class="index">01 / 缘起</span>
-        <h2>向《人生七年》致敬，<br />但把镜头交给全世界</h2>
-        <p>1964 年，迈克尔·艾普特记录了 14 位英国七岁儿童的生活，此后每七年回访一次，跨越 63 年。他想验证一个假设：社会阶层是否早已写定命运。</p>
+        <h2>向《人生七年》致敬，<br />把镜头对准 20 到 30 岁</h2>
+        <p>1964 年，迈克尔·艾普特记录了 14 位英国七岁儿童的生活，此后每七年回访一次，跨越 63 年。本作沿用「定期回访」的方法，但把起点换成二十岁——因为二十多岁，才是成年后真正开始选择、也最容易被低估的十年。</p>
       </div>
 
       <div class="compare-grid reveal">
@@ -122,49 +123,110 @@
         <div class="compare-arrow" aria-hidden="true">→</div>
         <article class="compare-card compare-card-accent">
           <span class="tag">本作 · 2026</span>
-          <h3>坤年之后</h3>
-          <p>不同国家的高中毕业生，从 18 岁开始。每坤年（两年半）一次人生抉择，每坤年一次纪录片式回访。问题变成：在给定的起点上，你的选择把你带去了哪里？</p>
-          <div class="age-chain"><span>18</span><span>20.5</span><span>23</span><span>25.5</span><span>28</span><span>30.5</span></div>
+          <h3>人生十年</h3>
+          <p>不同国家的高中毕业生，20 岁站上起点。20–30 岁是「定义期」，30 岁第一次回访；此后每十年再见面，看那个十年如何变成一生的回声。</p>
+          <div class="age-chain"><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span></div>
         </article>
       </div>
-      <p class="footnote reveal">系列曾入选英国第四台「最伟大的 50 部纪录片」，并获英国电影学院奖与金卫星奖提名。美国、日本、南非等地拍摄了本土版本。</p>
+
+      <figure class="cover-card reveal">
+        <img src="assets/book-cover.png" alt="《人生十年，不可辜负的20岁到30岁》封面" />
+        <figcaption>灵感来源：[美] 梅格·杰伊《人生十年：不可辜负的20岁到30岁》 · 陈能顺 译 · 机械工业出版社</figcaption>
+      </figure>
+    </section>
+
+    <!-- DEFINING DECADE -->
+    <section id="defining" class="section section-defining">
+      <div class="section-head reveal">
+        <span class="index">02 / 定义期</span>
+        <h2>20–30 岁，<br />不是等待期</h2>
+        <p>临床心理学家梅格·杰伊在二十多年的咨询工作中发现：二十多岁并不是「先随便过过，三十岁再开始」的缓冲带。大脑、性格、关系与事业都在这个阶段加速成形。</p>
+      </div>
+
+      <div class="fact-grid">
+        <article class="fact reveal">
+          <span class="fact-key">02ND</span>
+          <h3>大脑</h3>
+          <p>20–29 岁，情绪脑已发育完备，掌管前瞻性思维的额叶仍在疯狂生长。大脑会重复婴孩期的流程，迎来第二次关键成长。</p>
+        </article>
+        <article class="fact reveal">
+          <span class="fact-key">LAST</span>
+          <h3>性格</h3>
+          <p>人生「闪光灯记忆」的高峰出现在 20–29 岁，协助完成个性可塑性。这是塑造性格、改变命运幅度最大也是最后一次机会。</p>
+        </article>
+        <article class="fact reveal">
+          <span class="fact-key">WEAK</span>
+          <h3>关系</h3>
+          <p>送你热汤的朋友，送不了你未来。此生的贵人往往不是死党，而是 20–29 岁里交情最浅的弱连接。</p>
+        </article>
+        <article class="fact reveal">
+          <span class="fact-key">2/3</span>
+          <h3>事业</h3>
+          <p>一生的工资增长，约三分之二发生在工作的头十年。20–29 岁经历过失业的人，日后更容易遭遇中年抑郁与危机。</p>
+        </article>
+      </div>
+
+      <blockquote class="pull-quote reveal">有些事，不要拖到 30 岁。<cite>— 梅格·杰伊</cite></blockquote>
+
+      <div class="questions reveal">
+        <h3>给 20 岁的四个问题</h3>
+        <p class="questions-lead">这本书最打动人的，不是结论，而是它逼你回答的问题。点击展开。</p>
+        <div class="qa-grid">
+          <details class="qa-card">
+            <summary>01　列出 10 项你现有的身份资本</summary>
+            <p>技能、经历、作品、证书、关系……任何能证明「你是谁、你能做什么」的东西。先看见已有的，才知道下一笔往哪里存。</p>
+          </details>
+          <details class="qa-card">
+            <summary>02　接下来想积累的三项身份资本是什么？</summary>
+            <p>写具体，不要写「变优秀」。写「完成一个上线项目」「拿到某个资格」「认识三位愿意提携你的人」。</p>
+          </details>
+          <details class="qa-card">
+            <summary>03　给 35 岁的自己写一封信</summary>
+            <p>你希望那时的自己正在做什么？和谁在一起？为什么事骄傲？这封信会成为 30 岁回访时的旁白。</p>
+          </details>
+          <details class="qa-card">
+            <summary>04　如果有一万小时，你会投入什么？</summary>
+            <p>别想「应该」，想「即使没人看也愿意做」。定义期的选择，往往就藏在这个答案里。</p>
+          </details>
+        </div>
+      </div>
     </section>
 
     <!-- HOW -->
     <section id="how" class="section section-how">
       <div class="section-head reveal">
-        <span class="index">02 / 玩法</span>
-        <h2>每坤年，<br />回答一次人生</h2>
+        <span class="index">03 / 玩法</span>
+        <h2>从 20 岁开始，<br />把十年活成作品</h2>
       </div>
 
       <div class="steps">
         <article class="step reveal">
           <span class="step-num">01</span>
           <h3>接受你的起点</h3>
-          <p>随机落在某个国家与家庭。语言、教育机会、城市、父母的期待——这些没法选，却决定了你手里有什么牌。</p>
+          <p>随机落在某个国家与家庭。语言、教育机会、城市、父母的期待——这些没法选，却决定了你 20 岁手里有什么牌。</p>
         </article>
         <article class="step reveal">
           <span class="step-num">02</span>
-          <h3>做出一次坤年选择</h3>
-          <p>学业与职业、留在故乡还是远行、要不要为一个人改变计划。每个选择都会留下痕迹，并改写下一个坤年的选项。</p>
+          <h3>做出定义期选择</h3>
+          <p>学业与职业、留在故乡还是远行、要不要为一个人改变计划。每个选择都会变成一笔身份资本，或一次错过。</p>
         </article>
         <article class="step reveal">
           <span class="step-num">03</span>
-          <h3>坤年后接受回访</h3>
-          <p>镜头再次出现。两年半后，你被问到同样的问题：你想成为谁？你现在是谁？回答会被存档，成为下一段人生的旁白。</p>
+          <h3>30 岁第一次回访</h3>
+          <p>镜头十年后再架起。你被问到同样的问题：你想成为谁？你现在是谁？回答会被存档，成为往后每一次回访的旁白。</p>
         </article>
       </div>
 
       <div class="demo reveal" id="demo">
         <div class="demo-head">
-          <span class="demo-label">宣传版试玩 · YOUR FIRST KUN-YEAR</span>
-          <span class="demo-age" id="demoAge">18 岁 · 毕业这一年</span>
+          <span class="demo-label">宣传版试玩 · YOUR DEFINING DECADE</span>
+          <span class="demo-age" id="demoAge">20 岁 · 定义期起点</span>
         </div>
         <p class="demo-origin" id="demoOrigin">你的起点：中国 · 杭州</p>
-        <p class="demo-question" id="demoQuestion">大学专业、故乡还是远方——你先选哪一个？</p>
+        <p class="demo-question" id="demoQuestion">重点大学的录取通知和一间小画室，你先去哪一个？</p>
         <div class="demo-options" id="demoOptions">
-          <button type="button" data-choice="0">留在家乡，读本地大学</button>
-          <button type="button" data-choice="1">去陌生城市，赌一个机会</button>
+          <button type="button" data-choice="0">去大学，选一个稳妥的专业</button>
+          <button type="button" data-choice="1">去画室，赌自己真的喜欢</button>
           <button type="button" data-choice="2">先工作一年，再想清楚</button>
         </div>
         <div class="demo-result" id="demoResult" aria-live="polite" hidden></div>
@@ -175,19 +237,19 @@
     <!-- TIMELINE -->
     <section id="timeline" class="section section-timeline">
       <div class="section-head reveal">
-        <span class="index">03 / 回访年表</span>
-        <h2>五个坤年，<br />同一个问题</h2>
-        <p>「你现在过的，是十八岁那年想要的生活吗？」</p>
+        <span class="index">04 / 回访年表</span>
+        <h2>六个十年，<br />同一个问题</h2>
+        <p>「你现在过的，是二十岁那年想要的生活吗？」</p>
       </div>
       <div class="timeline reveal">
         <div class="timeline-line" aria-hidden="true"></div>
         <ol class="timeline-list">
-          <li class="timeline-item up"><span class="age">18</span><div class="bubble"><strong>毕业</strong><p>你以为人生是道选择题。</p></div></li>
-          <li class="timeline-item down"><span class="age">20.5</span><div class="bubble"><strong>第一个坤年</strong><p>理想和房租，哪个先到？</p></div></li>
-          <li class="timeline-item up"><span class="age">23</span><div class="bubble"><strong>第二个坤年</strong><p>你开始理解父母那句话。</p></div></li>
-          <li class="timeline-item down"><span class="age">25.5</span><div class="bubble"><strong>第三个坤年</strong><p>有些门关了，有些窗开了。</p></div></li>
-          <li class="timeline-item up"><span class="age">28</span><div class="bubble"><strong>第四个坤年</strong><p>你开始被叫做「前辈」。</p></div></li>
-          <li class="timeline-item down"><span class="age">30.5</span><div class="bubble"><strong>第五个坤年</strong><p>如果重来，你还会这样选吗？</p></div></li>
+          <li class="timeline-item up"><span class="age">20</span><div class="bubble"><strong>起点</strong><p>你以为人生是道选择题。</p></div></li>
+          <li class="timeline-item down"><span class="age">30</span><div class="bubble"><strong>定义之年</strong><p>第一次回访：你成为了谁？</p></div></li>
+          <li class="timeline-item up"><span class="age">40</span><div class="bubble"><strong>第一个回声</strong><p>二十几岁的账单开始结算。</p></div></li>
+          <li class="timeline-item down"><span class="age">50</span><div class="bubble"><strong>第二个回声</strong><p>有些门关了，有些窗开了。</p></div></li>
+          <li class="timeline-item up"><span class="age">60</span><div class="bubble"><strong>第三个回声</strong><p>孩子走向你当年的路口。</p></div></li>
+          <li class="timeline-item down"><span class="age">70</span><div class="bubble"><strong>最后一次回访</strong><p>如果重来，你还会这样选吗？</p></div></li>
         </ol>
       </div>
     </section>
@@ -195,8 +257,8 @@
     <!-- COHORT -->
     <section id="cohort" class="section section-cohort">
       <div class="section-head reveal">
-        <span class="index">04 / 人物</span>
-        <h2>同一年毕业，<br />不同的世界</h2>
+        <span class="index">05 / 人物</span>
+        <h2>同一年二十岁，<br />不同的世界</h2>
         <p>以下人物与台词为宣传版虚构示例，用于展示产品形态。</p>
       </div>
       <div class="cohort-grid">
@@ -204,37 +266,37 @@
           <div class="portrait"><span>林</span><small>CHN</small></div>
           <h3>林澈 <span>中国 · 杭州</span></h3>
           <blockquote>“我想做一档能让人哭出来的纪录片。”</blockquote>
-          <p class="person-meta">18 岁 · 重点高中理科班</p>
+          <p class="person-meta">20 岁 · 重点高中理科班</p>
         </article>
         <article class="person reveal">
           <div class="portrait"><span>阳</span><small>JPN</small></div>
           <h3>佐藤阳菜 <span>日本 · 京都</span></h3>
           <blockquote>“我想开一间只卖早上面包的店。”</blockquote>
-          <p class="person-meta">18 岁 · 美术高中</p>
+          <p class="person-meta">20 岁 · 美术高中</p>
         </article>
         <article class="person reveal">
           <div class="portrait"><span>M</span><small>USA</small></div>
           <h3>Maya Reed <span>美国 · 底特律</span></h3>
           <blockquote>“我要成为第一个拿到全额奖学金的人。”</blockquote>
-          <p class="person-meta">18 岁 · 社区高中</p>
+          <p class="person-meta">20 岁 · 社区高中</p>
         </article>
         <article class="person reveal">
           <div class="portrait"><span>A</span><small>IND</small></div>
           <h3>Aarav Nair <span>印度 · 班加罗尔</span></h3>
           <blockquote>“写代码能让我离家最近的地方也变远。”</blockquote>
-          <p class="person-meta">18 岁 · 理工预科</p>
+          <p class="person-meta">20 岁 · 理工预科</p>
         </article>
         <article class="person reveal">
           <div class="portrait"><span>B</span><small>BRA</small></div>
           <h3>Beatriz Lima <span>巴西 · 累西腓</span></h3>
           <blockquote>“我想证明海边长大的孩子也能进天文台。”</blockquote>
-          <p class="person-meta">18 岁 · 公立高中</p>
+          <p class="person-meta">20 岁 · 公立高中</p>
         </article>
         <article class="person reveal">
           <div class="portrait"><span>K</span><small>KEN</small></div>
           <h3>Kiptoo Eli <span>肯尼亚 · 纳库鲁</span></h3>
           <blockquote>“先让家人吃饱，再谈我想做什么。”</blockquote>
-          <p class="person-meta">18 岁 · 乡村中学</p>
+          <p class="person-meta">20 岁 · 乡村中学</p>
         </article>
       </div>
     </section>
@@ -243,13 +305,13 @@
     <section id="voices" class="section section-voices">
       <div class="voices-wrap reveal">
         <div class="voices-head">
-          <span class="index">05 / 一次回访</span>
+          <span class="index">06 / 一次回访</span>
           <span class="voices-id">访谈记录 NO.03 · 林澈 · 中国</span>
         </div>
-        <h2>一个坤年后，<br />镜头问了同一句话</h2>
-        <div class="qa"><span class="qa-age">18 岁</span><p>我想拍那种让人看完沉默很久的片子。可能很穷，但我愿意。</p></div>
-        <div class="qa"><span class="qa-age">20.5 岁</span><p>我在做广告分镜。客户说要「更开心一点」。我还没想好该怎么回答你。</p></div>
-        <div class="qa"><span class="qa-age">23 岁</span><p>就在这个坤年，我终于拍完了那部片子。没人看，但我剪完最后一帧时哭了。也许这就是答案。</p></div>
+        <h2>十年后，<br />镜头问了同一句话</h2>
+        <div class="qa"><span class="qa-age">20 岁</span><p>我想拍那种让人看完沉默很久的片子。可能很穷，但我愿意。</p></div>
+        <div class="qa"><span class="qa-age">30 岁</span><p>我在做广告分镜。客户说要「更开心一点」。我还没想好该怎么回答你。</p></div>
+        <div class="qa"><span class="qa-age">40 岁</span><p>那部片子我终于拍完了。没人看，但我剪完最后一帧时哭了——原来二十几岁没放弃的事，会在三十几岁回来找你。</p></div>
         <p class="voices-note">每一次回答都会成为下一段人生的旁白。</p>
       </div>
     </section>
@@ -288,9 +350,9 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer-brand"><span class="brand-mark">2.5</span><span>坤年之后 · KUNYEAR</span></div>
-    <p>从十八岁开始，每坤年回望一次。人物、访谈与数据均为演示内容。</p>
-    <p class="footer-meta">GitHub Pages · 宣传版 v0.2 · 2026</p>
+    <div class="footer-brand"><span class="brand-mark">10</span><span>人生十年 · THE DEFINING DECADE</span></div>
+    <p>从 20 岁开始，每十年回望一次。人物、访谈与数据均为演示内容。</p>
+    <p class="footer-meta">GitHub Pages · 宣传版 v0.3 · 2026</p>
   </footer>
 
   <script src="script.js"></script>
