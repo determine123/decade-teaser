@@ -139,6 +139,42 @@
     .scale i.on { background: #24409b; opacity: .75; }
     .scale-note { display: flex; justify-content: space-between; font-size: 8px; color: #a4aab8; margin-top: 3px; }
 
+    /* ---------- 人生纪录 ---------- */
+    .log-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex: 0 0 auto; }
+    .log-top b { font-family: "STKaiti", "KaiTi", serif; font-size: 15px; color: #24409b; font-weight: 600; letter-spacing: .04em; }
+    .log-top span { font-size: 8.5px; color: #8b91a1; font-family: ui-monospace, monospace; }
+    .log-note { margin: 0; flex: 0 0 auto; font-size: 8.5px; line-height: 1.55; color: #a4aab8; }
+    .log-note b { color: #24409b; font-weight: 600; }
+
+    .log { padding-bottom: 2px; }
+    .lg { display: grid; grid-template-columns: 26px 1fr 11px; gap: 7px; padding: 7px 2px 8px; border-bottom: 1px dashed #f0f1f6; cursor: pointer; border-radius: 6px; }
+    .lg:last-child { border-bottom: 0; }
+    .lg-a { font-family: ui-monospace, monospace; font-size: 8.5px; color: #b0b6c4; text-align: right; padding-top: 3px; }
+    .lg-c { min-width: 0; }
+    .lg-t { margin: 0; font-size: 11px; line-height: 1.62; color: #33403c; }
+    .lg-t b { color: #24409b; font-weight: 500; }
+    .lg-x { margin: 4px 0 0; font-size: 9.5px; line-height: 1.65; color: #8b91a1; }
+    .lg-s { margin: 4px 0 0; font-size: 7.5px; line-height: 1.5; color: #b9bfcc; letter-spacing: .01em; }
+    .lg-more { border: 0; background: none; padding: 0 0 0 3px; color: #b9bfcc; font-size: 12px; line-height: 1; cursor: pointer; font-family: inherit; vertical-align: 1px; }
+    .lg-st { font-size: 10px; color: #c4cad6; text-align: right; padding-top: 2px; line-height: 1; }
+    .lg.starred { background: linear-gradient(90deg, rgba(180,112,42,.06), rgba(180,112,42,0) 72%); }
+    .lg.starred .lg-st { color: #b4702a; }
+    .lg.starred .lg-t { color: #1b2130; }
+
+    .dec { margin: 0 0 9px; border: 1px solid #eadfcc; background: #fdfbf6; border-radius: 10px; padding: 9px 10px 10px; }
+    .dec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+    .dec-h b { font-size: 9.5px; letter-spacing: .12em; color: #b4702a; font-weight: 600; }
+    .dec-h span { font-family: ui-monospace, monospace; font-size: 8px; color: #bfb39c; }
+    .dec-q { margin: 5px 0 0; font-family: "STKaiti", "KaiTi", serif; font-size: 15px; line-height: 1.4; color: #1b2130; }
+    .dec-d { margin: 5px 0 8px; font-size: 10px; line-height: 1.66; color: #7d7566; }
+    .dec-o { display: flex; flex-direction: column; gap: 5px; }
+    .dec-o button { display: flex; align-items: flex-start; gap: 6px; width: 100%; text-align: left; padding: 7px 8px; border: 1px solid #eee4d3; border-radius: 8px; background: #fff; font-family: inherit; font-size: 10.5px; line-height: 1.45; color: #34322c; cursor: pointer; }
+    .dec-o button:active { border-color: #b4702a; background: #fffdf7; }
+    .dec-o button i { font-style: normal; font-family: ui-monospace, monospace; font-size: 8.5px; color: #c6bba6; padding-top: 1px; }
+    .dec-pick { margin: 2px 0 0; font-size: 10px; line-height: 1.6; color: #33403c; border-left: 2px solid #3f7d6e; background: #f4f8f6; padding: 7px 9px; border-radius: 0 7px 7px 0; }
+    .dec-pick b { color: #3f7d6e; font-weight: 600; }
+    .dec-f { margin: 8px 0 0; font-size: 7.5px; line-height: 1.55; color: #c6bba6; }
+
     /* ---------- 人生过程 ---------- */
     .life-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex: 0 0 auto; }
     .life-top b { font-family: "STKaiti", "KaiTi", serif; font-size: 15px; color: #24409b; font-weight: 600; }
@@ -251,6 +287,13 @@
           <button type="button" class="btn ghost pick" id="againBtn">换一个</button>
           <button type="button" class="btn" id="lifeBtn">开启人生</button>
         </div>
+      </section>
+
+      <section class="view" id="logView" hidden>
+        <div class="log-top"><b>人生纪录</b><span id="logOnline">—</span></div>
+        <p class="log-note" id="logNote"></p>
+        <div class="scroll" id="logScroll"><div class="log" id="logList"></div></div>
+        <button type="button" class="btn" id="logBtn" disabled>先做完上面的抉择</button>
       </section>
 
       <section class="view" id="lifeView" hidden>
@@ -1008,6 +1051,257 @@
     ];
 
     /* =========================================================
+       5.5 人生纪录（0–19 岁）
+       ========================================================= */
+    var EID = 0;
+    function E(age, text, extra) {
+      var e = { age: age, text: text, _id: "e" + (++EID) };
+      if (extra) for (var k in extra) e[k] = extra[k];
+      return e;
+    }
+    function yOf(age) { return 2026 + age; }
+    function n0(v) { return v == null ? "—" : Math.round(v).toLocaleString("en-US"); }
+
+    var TRAITS = {
+      watcher: ["观察者", "先看清，再行动"],
+      runner: ["行动者", "先冲进去，再想"],
+      helper: ["共情者", "先看见别人"],
+      chaser: ["韧性者", "跌了也要爬起来"]
+    };
+
+    var CHILD = null, logStarred = {};
+
+    function climateEntry(r) {
+      var reg = r.region || "";
+      var src = "2023 年全球约 9,300 万人受洪水、暴风、干旱、地震等自然灾害影响（EM-DAT）";
+      if (/南亚|中东/.test(reg)) return E(2, "破纪录的热浪来袭。有一阵子都没办法到外面玩。", { src: src });
+      if (/撒哈拉/.test(reg)) return E(2, "雨季来得比往年晚，村里那口井先干了。", { src: src });
+      if (/东亚|太平洋/.test(reg)) return E(2, "台风过境那几天，屋顶的铁皮整夜在响。", { src: src });
+      if (/拉丁/.test(reg)) return E(2, "暴雨把山上的土冲进了院子，母亲铲了整整一个下午。", { src: src });
+      if (/欧洲|中亚|北美/.test(reg)) return E(2, "那年冬天异常暖和，雪到二月才下。", { src: src });
+      return E(2, "天气越来越怪，长辈们开始用「以前不是这样」开头。", { src: src });
+    }
+
+    function childhoodEntries(stage, p) {
+      var r = p.row, out = [];
+      var u5 = r.u5 == null ? 39 : r.u5;
+      var surv = Math.max(0, Math.round((1000 - u5) / 10));
+      var sibs = p.siblings;
+      var sibText = sibs.length
+        ? "上面有 " + sibs.map(function (s) { return s.age + " 岁的" + (s.gender === "女" ? "姊姊" : "哥哥"); }).join("、")
+        : "是家里第一个孩子";
+      var relText = /无宗教/.test(p.religion) ? "家里没有特定信仰" : "家人信仰" + p.religion;
+
+      if (stage === 0) {
+        out.push(E(0, "2026 年 " + p.month + " 月，你出生在" + p.birthPlace.phrase + "，一个<b>" + p.quintileText + "</b>的家庭，是个" + p.gender + "孩。" + sibText + "。" + relText + "。",
+          { src: "出生登记 No. " + p.regNo }));
+        out.push(E(0, "你接种了基本疫苗（DTP · 麻疹）。",
+          { more: "2023 年全球 84% 的婴儿完成了三剂 DTP 疫苗接种（WHO · UNICEF）。你出生国的五岁前死亡率是 " + f1(u5) + "/千人。" }));
+        out.push(u5 > 40
+          ? E(0, "你们这一批孩子里，有人没能过完第一个冬天。", { src: r.zh + " 五岁前死亡率 " + f1(u5) + "/千人（World Bank 2023）" })
+          : E(0, "你在体检本上留下第一个身高体重：" + p.height + " cm · " + f1(p.weight) + " kg。",
+            { more: "体重落在健康区间，护士在册子上盖了个章。这一年，" + r.zh + " 五岁前死亡率是 " + f1(u5) + "/千人。" }));
+        out.push(E(1, "你说出了第一个词，意思是「妈妈」。母亲 " + p.motherAge + " 岁。"));
+        out.push(E(1, "你踏出了人生的第一步。全家人都为你拍手。",
+          { more: "这一年，" + r.zh + " 约有 " + n0(r.births) + " 个婴儿出生，全世界约 1.3 亿。" }));
+        out.push(E(1, "1 岁。同一年在" + r.zh + "出生的" + p.gender + "孩，约有 <b>" + surv + "%</b> 至今仍活着。",
+          { src: "World Bank · UN WPP 生命表推算" }));
+        out.push(E(2, p.birthPlace.urban ? "你被抱着挤过早高峰的公交，看见窗外一整条街的招牌。" : "你玩泥巴，把衣服弄得脏兮兮的。"));
+        out.push(climateEntry(r));
+      }
+
+      if (stage === 1) {
+        out.push(E(4, "你学会了自己穿鞋，虽然左右总是反的。"));
+        out.push(E(6, "你上小学了。",
+          { more: r.zh + " 的平均受教育年限是 " + f1(r.school) + " 年——你的计时从这里开始。", src: "World Bank · 平均受教育年限 " + f1(r.school) + " 年（2023）" }));
+        out.push((r.agri == null ? 0 : r.agri) > 20
+          ? E(8, "放学后你要去田里帮忙——" + r.zh + "有 <b>" + f1(r.agri) + "%</b> 的劳动力在做农业。", { src: "World Bank · 农业就业占比" })
+          : E(8, "放学后你在巷子里写作业，写到路灯亮起来。"));
+        var worry = {
+          1: "下个月的学费还没有着落",
+          2: "一场病就能把家里攒的钱清空",
+          3: "想再往上走一步，得有人拉一把",
+          4: "父母在算这笔钱该不该投在教育上",
+          5: "大人们在谈生意、房子和谁家的关系"
+        }[p.quintile] || "钱总是不够用";
+        out.push(E(10, "你第一次听懂家里在为什么发愁：" + worry + "。",
+          { src: r.zh + " 基尼系数 " + f1(r.gini) + "（World Bank）" }));
+        if (p.gender === "女" && r.cm && r.cm > 8) {
+          out.push(E(11, "邻村有个和你同龄的女孩订了亲，你听见大人们在饭桌上小声讨论。",
+            { src: r.zh + " 20–24 岁女性中 " + f1(r.cm) + "% 在 18 岁前结婚（UNICEF）" }));
+        }
+        out.push(E(12, "你第一次摸到能上网的屏幕。" + r.zh + "有 <b>" + f1(r.net) + "%</b> 的人在上网。",
+          { src: "Internet users（ITU / World Bank）" }));
+        out.push(E(12, "你开始在意别人怎么看你，也开始偷偷比较。"));
+      }
+
+      if (stage === 2) {
+        out.push(E(14, "你开始替家里跑腿、签字、跟人讲价——没人正式教过你。"));
+        out.push(E(16, "你第一次喜欢上一个人，没说出口，只在日记里写了一个字母。"));
+        out.push(E(17, "镇上有人出了车祸，名字你听过。",
+          { src: r.zh + " 每十万人有 " + f1(r.road) + " 人死于道路事故（WHO 2021）" }));
+        out.push(E(18, "你成年了。",
+          { more: "和你同年出生的" + r.zh + "孩子约有 " + n0(r.births) + " 个；这一年 " + r.zh + " 的人均 GDP 是 " + n0(r.gdp) + " 国际元，你家在" + p.quintileText + "。" }));
+        var key = (CHILD.picks.length ? CHILD.picks[CHILD.picks.length - 1].key : "");
+        var end19 = {
+          study: "你把这几年读完了，成绩不算好，但没有掉队。",
+          work: "你在城里干了几年，学会了看人脸色，也攒下第一笔钱。",
+          home: "你留在家里，成了半个家长，弟妹的事都先问你。",
+          craft: "你跟着师傅学手艺，手上开始有茧，也开始有人叫你师傅。"
+        }[key] || "你读完初中，在镇上找了份零工。";
+        out.push(E(19, end19 + "<b>明年，你就二十岁了。</b>",
+          { src: r.zh + " 高等教育毛入学率 " + f1(r.tert) + "%（UNESCO / World Bank）" }));
+      }
+
+      return out.reverse();
+    }
+
+    var CHILD_DECISIONS = [
+      {
+        age: 2,
+        q: "两岁，在一群孩子中间",
+        d: function (p) {
+          return p.name.split("·")[0] + "已经走得很稳了。附近的孩子们聚在一起玩，这个孩子会先做什么呢？选了哪一边，气质就会往那边偏一些。";
+        },
+        note: function () {
+          return "气质由天生的部分和成长中的经历共同塑造。综合双胞胎研究，人格差异约有 40% 可以由遗传解释（Vukasović & Bratko 2015）";
+        },
+        opts: [
+          { label: "盯着大孩子们玩，看好一阵子", key: "watcher", d: { relation: 0.4, happy: 0.3, career: 0.6 } },
+          { label: "冲进孩子们中间", key: "runner", d: { relation: 0.8, career: 0.6, happy: 0.2 } },
+          { label: "走向那个在哭的孩子", key: "helper", d: { relation: 1.0, happy: 0.5 } },
+          { label: "追着大孩子跑，跌倒了也爬起来", key: "chaser", d: { career: 0.5, capital: 0.3, happy: 0.3 }, life: 0.2 }
+        ]
+      },
+      {
+        age: 12,
+        q: "十二岁，书还读不读",
+        d: function (p) {
+          return "小学毕业那天，家里把账算了一遍。" + p.row.zh + "的高等教育毛入学率是 " + f1(p.row.tert) + "%——这条路有多宽，你其实不知道。";
+        },
+        note: function (p) {
+          return "口径：" + p.row.zh + "高等教育毛入学率 " + f1(p.row.tert) + "%（UNESCO / World Bank）；平均受教育年限 " + f1(p.row.school) + " 年。";
+        },
+        opts: [
+          { label: "继续读，成绩一般也读下去", key: "study", d: { career: 1.2, capital: 0.4, happy: 0.2 }, after: "你把先手留给了「事业」，代价是这几年手里一直没有钱。" },
+          { label: "跟亲戚进城打工", key: "work", d: { capital: 1.0, career: 0.4, happy: -0.2 }, after: "你先垫高了「资本」，提前见到世界，也提前学会低头。" },
+          { label: "留在家里帮忙", key: "home", d: { relation: 0.8, happy: 0.3 }, after: "你换来了家里最牢的「关系」，世界暂时缩小到一个村子。" },
+          { label: "学一门手艺", key: "craft", d: { career: 0.6, capital: 0.6, happy: 0.1 }, after: "你手上多了一门吃饭的本事，路要慢慢走。" }
+        ]
+      }
+    ];
+
+    function makeDecision(i) {
+      var d = CHILD_DECISIONS[i];
+      return { age: d.age, q: d.q, d: d.d, note: d.note, opts: d.opts, _picked: null };
+    }
+
+    function startChildhood() {
+      CHILD = {
+        stage: 0,
+        rows: childhoodEntries(0, profile),
+        decision: makeDecision(0),
+        picks: [],
+        trait: null,
+        seed: { career: 2, relation: 2, capital: 2, happy: 2 },
+        lifeAdj: 0
+      };
+      profile.trait = null;
+      logStarred = {};
+      renderLog();
+      el("logScroll").scrollTop = 0;
+    }
+
+    function rowHtml(e) {
+      var starred = !!logStarred[e._id];
+      return '<div class="lg' + (starred ? " starred" : "") + '" data-id="' + e._id + '">' +
+        '<span class="lg-a">' + e.age + " 岁</span>" +
+        '<div class="lg-c"><p class="lg-t">' + e.text +
+          (e.more ? '<button type="button" class="lg-more">' + (e.open ? "−" : "+") + "</button>" : "") +
+        "</p>" +
+        (e.more ? '<p class="lg-x" ' + (e.open ? "" : "hidden") + ">" + e.more + "</p>" : "") +
+        (e.src ? '<p class="lg-s">' + e.src + "</p>" : "") +
+        "</div>" +
+        '<span class="lg-st">' + (starred ? "★" : "☆") + "</span>" +
+        "</div>";
+    }
+
+    function decisionHtml(dec, p) {
+      var h = '<div class="dec">' +
+        '<div class="dec-h"><b>重大抉择</b><span>' + dec.age + " 岁 · " + yOf(dec.age) + " 年</span></div>" +
+        '<p class="dec-q">' + dec.q + "</p>" +
+        '<p class="dec-d">' + dec.d(p) + "</p>";
+      if (dec._picked == null) {
+        h += '<div class="dec-o">' + dec.opts.map(function (o, i) {
+          return '<button type="button" data-opt="' + i + '"><i>' + (i + 1) + "</i><span>" + o.label + "</span></button>";
+        }).join("") + "</div>";
+      } else {
+        var o = dec.opts[dec._picked], t = TRAITS[o.key];
+        h += '<p class="dec-pick"><b>已选 ' + (dec._picked + 1) + " · " + o.label + "</b><br>" +
+          (t ? "气质偏向「" + t[0] + "」——" + t[1] + "。" : (o.after || "")) + "</p>";
+      }
+      h += '<p class="dec-f">' + dec.note(p) + "</p></div>";
+      return h;
+    }
+
+    function renderLog() {
+      var p = profile, r = p.row;
+      var online = 2200 + (Math.floor(Date.now() / 30000) % 60);
+      var mine = Math.max(0, Math.round(online * ((r.births || 0) / WORLD_BIRTHS)) - 1);
+      el("logOnline").textContent = online.toLocaleString("en-US") + " 人正在模拟";
+      var stars = Object.keys(logStarred).length;
+      el("logNote").innerHTML = "最新的在前 · 点选一行加 ☆" + (stars ? "（已标 <b>" + stars + "</b> 条）" : "") +
+        " · 在" + r.zh + "，除了你还有 <b>" + mine + "</b> 人";
+
+      el("logList").innerHTML = (CHILD.decision ? decisionHtml(CHILD.decision, p) : "") +
+        CHILD.rows.map(rowHtml).join("");
+      el("logBtn").disabled = !!CHILD.decision;
+      el("logBtn").textContent = CHILD.decision ? "先做完上面的抉择" : "走到 20 岁";
+    }
+
+    function advanceChildhood() {
+      CHILD.stage++;
+      var batch = childhoodEntries(CHILD.stage, profile);
+      CHILD.rows = batch.concat(CHILD.rows);
+      CHILD.decision = CHILD.stage === 1 ? makeDecision(1) : null;
+      if (CHILD.stage === 2) profile.trait = CHILD.trait;
+      renderLog();
+      el("logScroll").scrollTop = 0;
+    }
+
+    function pickChild(i) {
+      var dec = CHILD.decision;
+      if (!dec || dec._picked != null) return;
+      var o = dec.opts[i];
+      dec._picked = i;
+      Object.keys(o.d).forEach(function (k) { CHILD.seed[k] = Math.min(10, CHILD.seed[k] + o.d[k]); });
+      CHILD.lifeAdj += (o.life || 0);
+      if (dec.age === 2) CHILD.trait = { name: TRAITS[o.key][0], note: TRAITS[o.key][1] };
+      CHILD.picks.push({ age: dec.age, label: o.label, key: o.key });
+      renderLog();
+      setTimeout(advanceChildhood, 1200);
+    }
+
+    document.getElementById("logList").addEventListener("click", function (e) {
+      var t = e.target;
+      var more = t.closest && t.closest(".lg-more");
+      if (more) {
+        var lid = more.closest(".lg").getAttribute("data-id");
+        var hit = null;
+        CHILD.rows.forEach(function (x) { if (x._id === lid) hit = x; });
+        if (hit) { hit.open = !hit.open; renderLog(); }
+        return;
+      }
+      var opt = t.closest && t.closest("[data-opt]");
+      if (opt) { pickChild(Number(opt.getAttribute("data-opt"))); return; }
+      var row = t.closest && t.closest(".lg");
+      if (!row) return;
+      var id = row.getAttribute("data-id");
+      if (logStarred[id]) delete logStarred[id]; else logStarred[id] = true;
+      renderLog();
+    });
+
+    /* =========================================================
        6. 状态与渲染
        ========================================================= */
     var state = { career: 2, relation: 2, capital: 2, happy: 2 };
@@ -1017,10 +1311,11 @@
     var lifeAdj = 0;
 
     var el = function (id) { return document.getElementById(id); };
-    var drawView = el("drawView"), birthView = el("birthView"), lifeView = el("lifeView"), reportView = el("reportView");
+    var drawView = el("drawView"), birthView = el("birthView"), logView = el("logView"),
+      lifeView = el("lifeView"), reportView = el("reportView");
 
     function showView(v) {
-      [drawView, birthView, lifeView, reportView].forEach(function (x) { x.hidden = x !== v; });
+      [drawView, birthView, logView, lifeView, reportView].forEach(function (x) { x.hidden = x !== v; });
     }
 
     function barsHtml(compact) {
@@ -1070,7 +1365,8 @@
         return "<span>" + f[0] + " <b>" + f[1] + "</b></span>";
       }).join("");
       el("lifeWho").innerHTML = profile.gender + " · " + profile.birthPlace.phrase + " · " + profile.quintileText +
-        " · " + (profile.siblings.length ? "家里 " + profile.siblings.length + " 个兄姊" : "家里第一个孩子");
+        " · " + (profile.siblings.length ? "家里 " + profile.siblings.length + " 个兄姊" : "家里第一个孩子") +
+        (profile.trait ? " · 童年偏向「" + profile.trait.name + "」" : "");
       el("lifeScene").innerHTML = s.scene ? s.scene(profile) : "";
       el("lifeSrc").textContent = "口径：" + s.src + "｜来源：World Bank WDI · WHO · OWID";
       el("lifeHint").hidden = false;
@@ -1131,7 +1427,8 @@
 
       el("reportBody").innerHTML =
         '<h2 class="rep-h">人生回访报告</h2>' +
-        '<p class="rep-sub">' + p.name + " · " + p.birthPlace.phrase + " · 从 20 岁走到 70 岁</p>" +
+        '<p class="rep-sub">' + p.name + " · " + p.birthPlace.phrase +
+          (p.trait ? " · 童年「" + p.trait.name + "」" : "") + " · 从 20 岁走到 70 岁</p>" +
         barsHtml() +
         '<p class="rep-luck">按你所在国家的死亡率曲线，加上这一生的选择，你大约会活到 <b>' + f1(life) + " 岁</b>；" +
           row.zh + "的平均是 " + f1(row.le) + " 岁，世界平均 73.0 岁。" + (rankLife ? (rankLife.belowPct >= 50 ? "比全球 " + rankLife.belowPct + "% 的国家更长寿。" : "只比全球 " + rankLife.belowPct + "% 的国家更长寿。") : "") + "</p>" +
@@ -1226,16 +1523,28 @@
 
     el("lifeBtn").addEventListener("click", function () {
       if (!profile) return;
-      state = { career: 2, relation: 2, capital: 2, happy: 2 };
+      showView(logView);
+      startChildhood();
+    });
+
+    el("logBtn").addEventListener("click", function () {
+      if (!CHILD || CHILD.decision) return;
+      state = {
+        career: CHILD.seed.career, relation: CHILD.seed.relation,
+        capital: CHILD.seed.capital, happy: CHILD.seed.happy
+      };
       stageIndex = 0;
-      path = [];
-      lifeAdj = 0;
+      path = CHILD.picks.map(function (x) { return { age: x.age, label: x.label }; });
+      lifeAdj = CHILD.lifeAdj || 0;
+      profile.trait = CHILD.trait;
       showView(lifeView);
       renderStage();
     });
 
     el("restartBtn").addEventListener("click", function () {
       profile = null;
+      CHILD = null;
+      logStarred = {};
       showView(drawView);
     });
 
