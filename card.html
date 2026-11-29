@@ -552,6 +552,9 @@
         return { kind: "城市", place: city, urban: true, phrase: city === "首都" ? row.zh + "首都" : row.zh + city };
       }
       var place = provs ? pickOne(provs) : pickOne(["北部", "南部", "东部", "西部", "中部"]);
+      if (cities && cities.indexOf(place) >= 0) {
+        return { kind: "城市", place: place, urban: true, phrase: row.zh + place + "郊区" };
+      }
       return { kind: "乡村", place: place, urban: false, phrase: row.zh + place + "的乡村" };
     }
     function quintileOf(row, bp) {
@@ -631,7 +634,7 @@
       var name = makeName(row, gender, religion);
       var bp = birthPlaceOf(row);
       var q = quintileOf(row, bp);
-      var tier = q <= 2 ? "low" : (q === 3 ? "mid" : "high");
+      var tier = q <= 2 ? "low" : (q <= 4 ? "mid" : "high");
       var motherAge = ri(row.cm && row.cm > 25 ? 17 : 19, row.fert && row.fert > 3 ? 33 : 38);
       var fatherAge = motherAge + ri(2, 7);
       var jobSet = bp.urban ? URBAN_JOBS : RURAL_JOBS;
