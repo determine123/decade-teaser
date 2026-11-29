@@ -62,11 +62,32 @@
     .ghost-form i { flex: 1 1 auto; border-bottom: 1px dotted #dfe3ec; height: 10px; }
     .empty-doc .hint { font-size: 10px; color: #a4aab8; }
 
+    /* 抽卡滚动中 */
+    .empty-doc.is-drawing { border-color: #b9c2dc; }
+    .empty-doc .stamp, .empty-doc > p { transition: opacity .22s ease; }
+    .empty-doc.is-drawing .stamp, .empty-doc.is-drawing > p { opacity: 0; }
+    .roll { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 16px; }
+    .roll-k { display: flex; align-items: center; gap: 5px; font-size: 9px; letter-spacing: .26em; color: #a4aab8; }
+    .roll-k i { width: 4px; height: 4px; border-radius: 50%; background: #3f7d6e; animation: rollDot 1s ease-in-out infinite; }
+    @keyframes rollDot { 0%,100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1); } }
+    .roll-v { font-family: "STKaiti", "KaiTi", serif; font-size: 26px; line-height: 1.25; color: #24409b; letter-spacing: .05em; min-height: 33px; }
+    .roll-v.flip { animation: rollFlip .055s linear; }
+    @keyframes rollFlip { from { opacity: .45; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+    .empty-doc.is-drawing .ghost-form { opacity: .3; }
+    .roll-v.lock { color: #b4702a; }
+    .roll-m { font-size: 9px; color: #b3b9c6; letter-spacing: .02em; }
+    .roll-bar { width: 136px; height: 2px; margin-top: 6px; background: #e3e6ee; border-radius: 2px; overflow: hidden; }
+    .roll-bar i { display: block; width: 0; height: 100%; border-radius: 2px; background: linear-gradient(90deg, #24409b, #3f7d6e); }
+
     /* ---------- 按钮 ---------- */
     .btn { width: 100%; min-height: 42px; border: 0; border-radius: 999px; background: #24409b; color: #fff; font-size: 14px; font-weight: 600; letter-spacing: .04em; cursor: pointer; flex: 0 0 auto; font-family: inherit; }
     .btn:active { transform: scale(.985); }
     .btn.ghost { background: #fff; color: #24409b; border: 1px solid #24409b; }
     .btn.small { min-height: 36px; font-size: 13px; }
+    .btn[disabled] { opacity: .72; cursor: default; }
+    .btn-row { display: flex; gap: 8px; flex: 0 0 auto; }
+    .btn-row .btn { width: auto; flex: 1 1 auto; min-width: 0; }
+    .btn-row .btn.pick { flex: 0 0 92px; font-size: 13px; font-weight: 500; }
 
     /* ---------- 出生登记 ---------- */
     .doc { background: #fff; border: 1px solid #e3e6ee; border-radius: 14px; padding: 12px 12px 14px; position: relative; }
@@ -213,6 +234,12 @@
           <div class="stamp">待登记</div>
           <p>出生地按各国年出生人数加权抽取<br>也就是「随机投胎到这个世界」</p>
           <p class="hint">数据来自世界银行 · 世卫 · OWID 公开统计</p>
+          <div class="roll" id="roll" hidden>
+            <span class="roll-k"><i></i>随机跳转中</span>
+            <b class="roll-v" id="rollName">—</b>
+            <span class="roll-m">按年出生人数加权 · 217 国</span>
+            <div class="roll-bar"><i id="rollBar"></i></div>
+          </div>
         </div>
         <button type="button" class="btn" id="drawBtn">抽取出生地</button>
         <button type="button" class="btn ghost" id="beginBtn" hidden>开启人生</button>
@@ -220,7 +247,10 @@
 
       <section class="view" id="birthView" hidden>
         <div class="scroll"><div class="doc" id="birthDoc"></div></div>
-        <button type="button" class="btn" id="lifeBtn">开启人生</button>
+        <div class="btn-row">
+          <button type="button" class="btn ghost pick" id="againBtn">换一个</button>
+          <button type="button" class="btn" id="lifeBtn">开启人生</button>
+        </div>
       </section>
 
       <section class="view" id="lifeView" hidden>
@@ -1129,13 +1159,69 @@
        ========================================================= */
     el("perSec").textContent = (WORLD_BIRTHS / SECONDS_PER_YEAR).toFixed(1);
 
-    el("drawBtn").addEventListener("click", function () {
-      var row = drawCountry();
+    var DRAW_MS = 1500;
+
+    function rollNames() {
+      if (!rollNames._p) {
+        rollNames._p = DB.slice().sort(function (a, b) { return (b.births || 0) - (a.births || 0); }).slice(0, 44);
+      }
+      return rollNames._p;
+    }
+
+    function reveal(row) {
       profile = buildProfile(row);
       profile.peers = peersOf(row.iso3);
       renderBirthDoc(profile);
       showView(birthView);
       el("birthView").querySelector(".scroll").scrollTop = 0;
+    }
+
+    var rolling = false;
+    function drawOnce() {
+      if (rolling) return;
+      rolling = true;
+      var row = drawCountry();                 // 先定结果，最后 1/4 程让指针落定
+      var doc = el("emptyDoc"), nameEl = el("rollName"), barEl = el("rollBar"), btn = el("drawBtn");
+      var t0 = performance.now(), last = 0;
+      el("roll").hidden = false;
+      doc.classList.add("is-drawing");
+      btn.disabled = true;
+      btn.textContent = "抽取中…";
+
+      function frame(now) {
+        var p = Math.min(1, (now - t0) / DRAW_MS);
+        barEl.style.width = (p * 100).toFixed(1) + "%";
+        var gap = 45 + 300 * Math.pow(p, 3);    // 越接近终点翻得越慢
+        if (now - last >= gap) {
+          last = now;
+          var locked = p > 0.74;
+          var r = locked ? row : rollNames()[(Math.random() * rollNames().length) | 0];
+          nameEl.textContent = r.zh;
+          nameEl.classList.toggle("lock", locked);
+          nameEl.classList.remove("flip");
+          void nameEl.offsetWidth;
+          nameEl.classList.add("flip");
+        }
+        if (p < 1) { requestAnimationFrame(frame); return; }
+
+        rolling = false;
+        el("roll").hidden = true;
+        doc.classList.remove("is-drawing");
+        nameEl.classList.remove("lock", "flip");
+        nameEl.textContent = "—";
+        barEl.style.width = "0";
+        btn.disabled = false;
+        btn.textContent = "抽取出生地";
+        reveal(row);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    el("drawBtn").addEventListener("click", drawOnce);
+
+    el("againBtn").addEventListener("click", function () {
+      showView(drawView);
+      drawOnce();
     });
 
     el("lifeBtn").addEventListener("click", function () {
