@@ -182,6 +182,52 @@
     .dec-pick b { color: #3f7d6e; font-weight: 600; }
     .dec-f { margin: 8px 0 0; font-size: 7.5px; line-height: 1.55; color: #c6bba6; }
 
+    /* ---------- 逐年版：推进屏 ---------- */
+    .adv-head { display: flex; align-items: center; gap: 9px; flex: 0 0 auto; }
+    .adv-age-wrap { display: flex; align-items: baseline; flex: 0 0 auto; }
+    .adv-age { font-family: "STKaiti", "KaiTi", serif; font-size: 30px; line-height: 1; color: #24409b; font-weight: 600; animation: adv-in .42s ease; }
+    .adv-age-unit { font-size: 10px; color: #8b91a1; margin-left: 2px; }
+    .adv-meta { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .adv-decade { font-size: 9px; color: #1b2130; font-weight: 600; }
+    .adv-stage { font-size: 8px; color: #a4aab8; }
+    .adv-left { font-size: 8px; color: #8b91a1; font-family: ui-monospace, monospace; }
+    .adv-progress { flex: 0 0 auto; height: 3px; border-radius: 999px; background: #e8eaf0; overflow: hidden; }
+    .adv-progress i { display: block; height: 100%; background: #24409b; border-radius: 999px; transition: width .5s ease; }
+    .adv-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; flex: 0 0 auto; }
+    .adv-bars .bar span { flex-basis: 24px; }
+    .adv-lines { display: flex; flex-direction: column; gap: 7px; }
+    .adv-line { display: flex; gap: 7px; animation: adv-in .5s ease; }
+    .adv-line .la { flex: 0 0 24px; text-align: right; font-family: ui-monospace, monospace; font-size: 8px; color: #b0b6c4; padding-top: 2px; }
+    .adv-line .lc { min-width: 0; }
+    .adv-line .lt { margin: 0; font-size: 11px; line-height: 1.6; color: #33403c; }
+    .adv-line .ls { display: block; margin-top: 2px; font-size: 7.5px; color: #b9bfcc; line-height: 1.45; }
+    .adv-now { flex: 0 0 auto; font-size: 8.5px; color: #8b91a1; font-family: ui-monospace, monospace; }
+    .adv-focus { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; flex: 0 0 auto; }
+    .adv-focus button { min-height: 30px; padding: 3px 2px; border: 1px solid #e3e6ee; border-radius: 7px; background: #fff; font-family: inherit; font-size: 8.5px; line-height: 1.2; color: #5d6575; cursor: pointer; }
+    .adv-focus button.on { border-color: #24409b; background: rgba(36,64,155,.07); color: #24409b; font-weight: 600; }
+    .adv-ctrl { display: flex; gap: 8px; flex: 0 0 auto; }
+    .adv-ctrl button { min-height: 32px; border-radius: 999px; font-family: inherit; font-size: 11px; cursor: pointer; }
+    .adv-speed { flex: 0 0 58px; border: 1px solid #e3e6ee; background: #fff; color: #5d6575; }
+    .adv-next { flex: 1 1 auto; border: 0; background: #24409b; color: #fff; font-weight: 600; }
+    @keyframes adv-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- 逐年版：十年小结 ---------- */
+    .recap-head { display: flex; align-items: baseline; justify-content: space-between; flex: 0 0 auto; }
+    .recap-head b { font-family: "STKaiti", "KaiTi", serif; font-size: 15px; color: #24409b; letter-spacing: .08em; }
+    .recap-head span { font-family: ui-monospace, monospace; font-size: 8.5px; color: #8b91a1; }
+    .recap-title { margin: 0; font-size: 11px; line-height: 1.6; color: #1b2130; flex: 0 0 auto; }
+    .recap-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; flex: 0 0 auto; }
+    .recap-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; flex: 0 0 auto; padding: 6px 0; border-top: 1px dashed #e3e6ee; border-bottom: 1px dashed #e3e6ee; }
+    .recap-stats div { text-align: center; }
+    .recap-stats b { display: block; font-family: ui-monospace, monospace; font-size: 11px; color: #24409b; }
+    .recap-stats span { display: block; font-size: 7.5px; color: #a4aab8; }
+    .recap-events { display: flex; flex-direction: column; gap: 5px; }
+    .recap-ev { display: flex; gap: 6px; font-size: 9.5px; line-height: 1.5; color: #5d6575; }
+    .recap-ev b { flex: 0 0 20px; font-family: ui-monospace, monospace; font-weight: 400; color: #b0b6c4; }
+    .recap-fact { margin: 0; font-size: 8px; color: #8b91a1; flex: 0 0 auto; }
+    .recap-tagline { margin: 0; font-size: 9px; line-height: 1.5; color: #33403c; background: #f4f8f6; border-left: 2px solid #3f7d6e; padding: 5px 7px; border-radius: 0 6px 6px 0; flex: 0 0 auto; }
+    .recap-tagline em { display: block; font-style: normal; font-size: 7px; color: #b0b6c4; margin-top: 2px; }
+
     /* ---------- 人生过程 ---------- */
     .life-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex: 0 0 auto; }
     .life-top b { font-family: "STKaiti", "KaiTi", serif; font-size: 15px; color: #24409b; font-weight: 600; }
@@ -301,6 +347,43 @@
         <p class="log-note" id="logNote"></p>
         <div class="scroll" id="logScroll"><div class="log" id="logList"></div></div>
         <button type="button" class="btn" id="logBtn" disabled>先做完上面的抉择</button>
+      </section>
+
+      <!-- 十分钟逐年版：一年一屏，四向可切，十年小结 -->
+      <section class="view" id="advanceView" hidden>
+        <div class="adv-head">
+          <div class="adv-age-wrap"><b class="adv-age" id="advAge">0</b><span class="adv-age-unit">岁</span></div>
+          <div class="adv-meta">
+            <b class="adv-decade" id="advDecade">0–9 岁</b>
+            <span class="adv-stage" id="advStage">0–2 岁</span>
+            <span class="adv-left" id="advLeft">还有 — 年</span>
+          </div>
+        </div>
+        <div class="adv-progress"><i id="advBar"></i></div>
+        <div class="adv-bars" id="advBars"></div>
+        <div class="scroll" id="advScroll"><div class="adv-lines" id="advLines"></div></div>
+        <div class="adv-now" id="advNow">今年 · 稳着来</div>
+        <div class="adv-focus" id="advFocus">
+          <button type="button" data-focus="career">多拼一点</button>
+          <button type="button" data-focus="steady" class="on">稳着来</button>
+          <button type="button" data-focus="family">多陪家人</button>
+          <button type="button" data-focus="health">顾着身体</button>
+        </div>
+        <div class="adv-ctrl">
+          <button type="button" class="adv-speed" id="advSpeed">1.0×</button>
+          <button type="button" class="adv-next" id="advNext">下一年 ›</button>
+        </div>
+      </section>
+
+      <section class="view" id="recapView" hidden>
+        <div class="recap-head"><b>十 年 小 结</b><span id="recapLabel">0–9 岁</span></div>
+        <p class="recap-title" id="recapTitle"></p>
+        <div class="recap-bars" id="recapBars"></div>
+        <div class="recap-stats" id="recapStats"></div>
+        <div class="scroll"><div class="recap-events" id="recapEvents"></div></div>
+        <p class="recap-fact" id="recapFact"></p>
+        <p class="recap-tagline" id="recapTagline"></p>
+        <button type="button" class="btn" id="recapNext">继续 ›</button>
       </section>
 
       <section class="view" id="reportView" hidden>
@@ -786,7 +869,7 @@
           '<div><span>母亲</span><b>' + p.motherAge + " 岁 · " + p.motherJob + "</b></div>" +
           '<div><span>父亲</span><b>' + p.fatherAge + " 岁 · " + p.fatherJob + "</b></div>" +
           '<div><span>住处</span><b>' + p.house + tenureText + "</b></div>" +
-          '<div><span>兄弟姐妹</span><b>' + (p.siblings.length ? p.siblings.length + " 个" : "无") + "</b></div>" +
+          '<div><span>兄弟姐妹</span><b>' + ((p.siblings || []).length ? p.siblings.length + " 个" : "无") + "</b></div>" +
           '<div><span>家庭位置</span><b>' + p.quintileText + "</b></div>" +
           '<div><span>排行</span><b>第 ' + p.birthOrder + " 个孩子</b></div>" +
         "</div>" +
@@ -1118,10 +1201,11 @@
 
     /* ---------- 0–19 岁 ---------- */
     function childhoodEntries(stage, p) {
+      if (!p || !p.row) return [];
       var r = p.row, out = [];
       var u5 = r.u5 == null ? 39 : r.u5;
       var surv = Math.max(0, Math.round((1000 - u5) / 10));
-      var sibs = p.siblings;
+      var sibs = p.siblings || [];
       var sibText = sibs.length
         ? "上面有 " + sibs.map(function (s) { return s.age + " 岁的" + (s.gender === "女" ? "姊姊" : "哥哥"); }).join("、")
         : "是家里第一个孩子";
@@ -1459,7 +1543,10 @@
       reportView = el("reportView");
 
     function showView(v) {
-      [drawView, birthView, logView, reportView].forEach(function (x) { x.hidden = x !== v; });
+      ["drawView", "birthView", "logView", "reportView", "advanceView", "recapView"].forEach(function (id) {
+        var x = el(id);
+        if (x) x.hidden = x.id !== v.id;
+      });
     }
 
     function barsHtml(compact) {
@@ -1500,10 +1587,12 @@
 
     function renderReport() {
       var p = profile, row = p.row;
-      var life = Math.max(71, Math.min(102, p.life + lifeAdj * 0.6 + rnd(-1, 1)));
+      var life = ADV ? ADV.lifespan : Math.max(71, Math.min(102, p.life + lifeAdj * 0.6 + rnd(-1, 1)));
       var note;
       var top = Object.keys(state).sort(function (a, b) { return state[b] - state[a]; })[0];
-      if (top === "happy") note = "这一生未必最耀眼，但你学会了和时间做朋友。";
+      if (ADV && ADV.reportNote) {
+        note = ADV.reportNote;
+      } else if (top === "happy") note = "这一生未必最耀眼，但你学会了和时间做朋友。";
       else if (top === "capital") note = "你把选择存成了资本，时间最终给出了利息。";
       else if (top === "relation") note = "你最在意的不是履历，而是那些愿意接住你的人。";
       else note = "你把一生走成了自己的单行道，没有标准答案。";
@@ -1536,6 +1625,326 @@
       showView(reportView);
       el("reportBody").scrollTop = 0;
     }
+
+    /* =========================================================
+       6.5 十分钟逐年版（与抖音卡同源）：一年一句 · 四向可切 · 十年小结
+       ========================================================= */
+    var advanceView = el("advanceView"), recapView = el("recapView");
+    var STAGE_DEF = [
+      { from: 0, to: 2, label: "0–2 岁" }, { from: 3, to: 12, label: "3–12 岁" },
+      { from: 13, to: 19, label: "13–19 岁" }, { from: 20, to: 29, label: "20–29 岁" },
+      { from: 30, to: 39, label: "30–39 岁" }, { from: 40, to: 49, label: "40–49 岁" },
+      { from: 50, to: 59, label: "50–59 岁" }, { from: 60, to: 69, label: "60–69 岁" },
+      { from: 70, to: 200, label: "70 岁以后" }
+    ];
+    var FOCUS = {
+      career: { label: "多拼一点", note: "把时间押在往上走", bars: { career: 1.05, capital: 0.45, relation: -0.2, happy: -0.1 }, life: -0.02 },
+      steady: { label: "稳着来", note: "不冒险，先过稳", bars: { capital: 0.7, happy: 0.45, career: 0.2 }, life: 0.01 },
+      family: { label: "多陪家人", note: "把人放在前面", bars: { relation: 1.0, happy: 0.55, career: -0.15 }, life: 0.03 },
+      health: { label: "顾着身体", note: "戒烟、体检、早睡", bars: { happy: 0.5, career: -0.2, capital: -0.1 }, life: 0.08 }
+    };
+    var BAR_NAMES = { career: "事业", relation: "关系", capital: "资本", happy: "幸福" };
+    var ADV = null;
+    var YEAR_BASE_MS = 6000, RECAP_MS = 16000;
+    var SPEEDS = [0.5, 0.8, 1, 1.3, 1.6, 2];
+
+    function stageLabel(age) {
+      for (var i = 0; i < STAGE_DEF.length; i++) if (age >= STAGE_DEF[i].from && age <= STAGE_DEF[i].to) return STAGE_DEF[i].label;
+      return STAGE_DEF[STAGE_DEF.length - 1].label;
+    }
+    function segOf(age) {
+      if (age <= 6) return "infant"; if (age <= 12) return "child";
+      if (age <= 19) return "teen"; if (age <= 29) return "young";
+      if (age <= 39) return "mid"; if (age <= 49) return "mid2";
+      if (age <= 59) return "late"; if (age <= 69) return "senior";
+      return "elder";
+    }
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+    /* 逐年事件池：通用句按段取；文化/国家特色句从 row 指标生成，确定性由 seed+age 决定 */
+    var YEAR_POOL = {
+      infant: [
+        function (p) { return "你第一次发烧，母亲用湿毛巾敷在你额头。"; },
+        function (p) { return (p && p.siblings && p.siblings.length) ? "哥哥姐姐轮流晃你，你才肯安静。" : "母亲一直把你背在身前，做饭时也不放下。"; },
+        function (p) { return "你第一次笑出声，父亲反复学你，逗得你又笑了一次。"; },
+        function (p) { return "你开始认得门口的光，下午太阳斜进来，你会转过头去找。"; }
+      ],
+      child: [
+        function (p) { return "你学会了自己穿鞋，虽然左右总是反的。"; },
+        function (p) { return "放学后你在巷子里写作业，写到路灯亮起来。"; },
+        function (p) { return "你第一次独自下楼买东西，回来才发现找错了零钱。"; },
+        function (p) { return "暑假你被送回老家，院子里有一棵你叫不出名字的树。"; }
+      ],
+      teen: [
+        function (p) { return "你开始在意别人怎么看你，也开始偷偷比较。"; },
+        function (p) { return "你第一次喜欢上一个人，没说出口，只在日记里写了一个字母。"; },
+        function (p) { return "你和同桌约定考同一座城市，最后只有一个人做到了。"; },
+        function (p) { return "一次月考考砸，你把自己关在房间里，晚饭也没吃。"; }
+      ],
+      young: [
+        function (p) { return "你搬出了家，第一次自己付房租和水电。"; },
+        function (p) { return "你换了第一份工作，学会了开会时先不说话。"; },
+        function (p) { return "你和朋友合租，房租占掉工资的一半。"; },
+        function (p) { return "你第一次坐飞机，去一个只在新闻里见过的城市。"; }
+      ],
+      mid: [
+        function (p) { return "你开始被叫做「老师」，或者「哥 / 姐」。"; },
+        function (p) { return "你按月给父母钱，也开始留意他们的体检单。"; },
+        function (p) { return "你参加了一场婚礼，也参加了一场葬礼。"; },
+        function (p) { return "你搬了两次家，最远的一次离出生地几百公里。"; }
+      ],
+      mid2: [
+        function (p) { return "你第一次听不懂年轻人的流行语，笑了一下，没问。"; },
+        function (p) { return "体检报告上第一次出现「建议复查」。"; },
+        function (p) { return "你把手里的事交给了别人，第一次允许自己缺席。"; },
+        function (p) { return "你开始每周给一个老朋友打电话。"; }
+      ],
+      late: [
+        function (p) { return "你退休了，第一个月不知道该几点起床。"; },
+        function (p) { return "你每天走六千步。医生说，这是最便宜的药。"; },
+        function (p) { return "你开始给年轻人讲过去的事，讲到一半记不清细节。"; },
+        function (p) { return "你重新捡起年轻时放下的事，这次不为了什么。"; }
+      ],
+      senior: [
+        function (p) { return "你不再关心新闻，只关心窗外的天气，和今天谁要来。"; },
+        function (p) { return "孙辈来家里，你提前一天去买菜。"; },
+        function (p) { return "你看不清小字了，但很多年前的事记得很清楚。"; },
+        function (p) { return "有人来问你年轻时的事，你讲了一个下午。"; }
+      ],
+      elder: [
+        function (p) { return "你不再计划明年，只计划这个下午。"; },
+        function (p) { return "你把重要的东西交给了一个人，说清楚哪件该留。"; },
+        function (p) { return "你每天把衣服穿好，虽然不太出门。"; },
+        function (p) { return "你把窗户打开，听外面的声音，听了很久。"; }
+      ]
+    };
+
+    /* 文化化的逐年句：按文化分组给一段生活质感，和通用句拼在一起确定性取用 */
+    var CULTURE_LINES = {
+      east_cn: ["你在小区花园被一群老人围着，比较谁家孩子重。", "春节你被要求表演节目，躲到大人身后。", "你第一次用父母的手机看视频，屏幕比你脸还大。", "你学会了用筷子夹起一颗花生，全家鼓掌。"],
+      east_jp: ["你一个人走路去上学，路上有「通学路」的标志。", "你加入了学校社团，每天放学后练到很晚。", "你在文化祭上和同学一起摆了个摊位。", "你第一次坐满员电车，习惯了被人推着上车。"],
+      east_kr: ["家里给你办了百日宴，照片拍了整整一册。", "你开始上补习班，英语和数学排在周一和周三。", "你第一次去练歌房，被同学起哄唱了一首。", "你被安排去见一个远房亲戚，说是「认识一下」。"],
+      south: ["你光脚在院子里跑，脚底板很硬。", "你在巷子里和一群孩子玩板球，用木板当球拍。", "你第一次跟着家里去赶集，坐在牛车上。", "你学会了用手抓饭吃，母亲说你吃得比哥哥多。"],
+      arab: ["你开始背古兰经的短章，每天早上一段。", "你在院子里和表兄弟踢球，太阳落山才回家。", "你在斋月里第一次完整地封了斋。", "你在屋顶上和朋友聊天，聊到很晚。"],
+      africa_sub: ["你被母亲用布绑在背上，跟着她下地。", "你走很远的路去上学，路上和同伴追打。", "你在雨季的泥地里踢球，用塑料袋扎了一个球。", "你帮家里放牛，学会了牛的名字和脾气。"],
+      latin: ["你和表兄弟在街上踢球，球门是两块石头。", "你学会了跳一支舞，是祖母教的。", "你在节日上被涂了一脸彩粉。", "你每周日和家人吃午饭，一吃就是四小时。"],
+      west: ["你第一天上学背了一个太大的书包。", "你加入了学校的足球队，位置是后卫。", "你第一次一个人去便利店，买了一包糖。", "你搬出去住，第一次自己付房租和水电。"],
+      east_eu: ["冬天你穿着厚厚的棉衣，走路像个球。", "你学会了在院子里堆雪人，用胡萝卜当鼻子。", "你第一次一个人坐火车去另一座城市。", "你开始在周末去乡下种点菜。"],
+      sea: ["你骑自行车上学，路上要躲一群鸭子。", "你在雨季后的小河里抓鱼，脚陷进泥里。", "你在节日上被泼了一身水。", "你学会了在早高峰挤上第一班车。"],
+      central: ["你上学要带两本书和一块面包。", "冬天你和同伴在冰上滑，摔了很多次。", "你学会了骑马，第一次摔下来哭了。", "你在院子里帮家里晒果干。"],
+      persian: ["你开始背哈菲兹的诗，一段一段。", "你学会了喝茶，喝得很甜。", "你在诺鲁孜节摆了七样东西。", "你在院子里和表兄弟玩，太阳落山才回。"],
+      pacific: ["你光脚在沙滩上跑，脚底板很硬。", "你学会了游泳，比走路还早一点。", "你和表兄弟在礁石上抓螃蟹。", "你第一次坐船去另一个岛，晕了一路。"]
+    };
+
+    /* 国家真实指标句：把 row 的数字挂到具体年龄上 */
+    function countryLine(age, p) {
+      var r = p.row, zh = r.zh;
+      var opts = [];
+      if (age === 6) opts.push({ t: "你上学了。" + zh + "的孩子平均读 " + f1(r.school) + " 年书。", s: "UNDP · 平均受教育年限" });
+      if (age === 9 && p.gender === "女" && r.cm > 8) opts.push({ t: "邻村有个和你同龄的女孩订了亲。" + zh + "有 " + f1(r.cm) + "% 的女性 18 岁前结婚。", s: "UNICEF · 童婚率" });
+      if (age === 12) opts.push({ t: "你第一次摸到能上网的屏幕。" + zh + "有 " + f1(r.net) + "% 的人在上网。", s: "ITU · 互联网普及率" });
+      if (age === 17) opts.push({ t: "镇上有人出了车祸，名字你听过。" + zh + "每十万人有 " + f1(r.road) + " 人死于道路事故。", s: "WHO · 道路死亡" });
+      if (age === 25) opts.push({ t: "你开始算工资和物价。" + zh + "人均 GDP 约 " + n0(r.gdp) + " 国际元。", s: "World Bank · 人均 GDP PPP" });
+      if (age === 32) opts.push({ t: "你身边有人生了孩子。" + zh + "的总和生育率是 " + f1(r.fert) + "。", s: "World Bank · 总和生育率" });
+      if (age === 44) opts.push({ t: "家里老人住了一次院，账单上自付的部分让你记住了这个数：" + pct(r.oop) + "。", s: "WHO GHED · 自费医疗占比" });
+      if (age === 55) opts.push({ t: "你开始参加同龄人的葬礼。" + zh + "人均预期寿命是 " + f1(r.le) + " 岁。", s: "World Bank · 预期寿命" });
+      if (age === 71) opts.push({ t: "你活过了" + zh + "的平均寿命（" + f1(r.le) + " 岁）。从统计上说，这些年都是白拿的。", s: "World Bank · 预期寿命" });
+      if (age === 0) opts.push({ t: zh + "每千名新生儿有 " + f1(r.imr) + " 个活不过一岁。", s: "World Bank · 婴儿死亡率" });
+      return opts;
+    }
+
+    function yearLines(age, p) {
+      if (!p || !p.row) return [];
+      var seed = p.seed || 1;
+      var seg = segOf(age);
+      var pool = YEAR_POOL[seg] || YEAR_POOL.infant;
+      var cul = CULTURE_LINES[cultureOf(p.row)] || CULTURE_LINES.west;
+      var extra = countryLine(age, p);
+      // 把文化句与指标句并入池，按 seed+age 确定性取两条
+      var all = pool.concat(cul.map(function (t) { return function () { return { t: t }; }; }));
+      extra.forEach(function (o) { all.push(function () { return o; }); });
+      var out = [], used = {};
+      var base = Math.abs((seed + age * 3 + Math.floor(age / 10) * 4) % all.length);
+      for (var k = 0; k < all.length && out.length < 2; k++) {
+        var i = (base + k * 7) % all.length;
+        var v = all[i](p);
+        var text = typeof v === "string" ? v : v.t;
+        if (used[text]) continue;
+        used[text] = 1;
+        out.push({ age: age, text: text, src: (typeof v === "string" ? "" : v.s) || "" });
+      }
+      return out;
+    }
+
+    function advBarsHtml(bars, deltas) {
+      return '<div class="bars">' + ["career", "relation", "capital", "happy"].map(function (k) {
+        var v = clamp(bars[k], 0, 100);
+        var d = deltas ? deltas[k] : null;
+        return '<div class="bar"><span>' + BAR_NAMES[k] + '</span><i><b style="width:' + v.toFixed(0) + '%"></b></i><em>' + Math.round(v) + "</em></div>";
+      }).join("") + "</div>";
+    }
+
+    function startAdvance() {
+      if (!profile) return;
+      var years = clamp(Math.round(
+        (profile.row.le || 73) + rnd(-3.5, 3.5)
+      ), 58, 100);
+      ADV = {
+        year: 0, lifespan: years, focus: "steady",
+        bars: { career: 50, relation: 50, capital: 50, happy: 50 },
+        decadeBars: { career: 50, relation: 50, capital: 50, happy: 50 },
+        decisions: [], picks: [], speedIdx: 2, latest: [], timer: null, inRecap: false
+      };
+      profile.seed = profile.seed || Math.floor(Math.random() * 1e9);
+      state = { career: 5, relation: 5, capital: 5, happy: 5 };
+      path = [];
+      lifeAdj = 0;
+      showView(advanceView);
+      renderAdvance(true);
+      scheduleAdvance();
+    }
+
+    function renderAdvance(force) {
+      if (!ADV) return;
+      el("advAge").textContent = ADV.year;
+      el("advDecade").textContent = Math.floor(ADV.year / 10) * 10 + "–" + (Math.floor(ADV.year / 10) * 10 + 9) + " 岁";
+      el("advStage").textContent = stageLabel(ADV.year);
+      el("advLeft").textContent = "还有 " + Math.max(0, ADV.lifespan - ADV.year) + " 年";
+      el("advBar").style.width = clamp(ADV.year / Math.max(1, ADV.lifespan) * 100, 1, 100).toFixed(1) + "%";
+      el("advBars").innerHTML = advBarsHtml(ADV.bars);
+      el("advNow").textContent = "今年 · " + FOCUS[ADV.focus].label + "｜" + FOCUS[ADV.focus].note;
+      Array.prototype.forEach.call(el("advFocus").children, function (b) {
+        b.classList.toggle("on", b.getAttribute("data-focus") === ADV.focus);
+      });
+      el("advSpeed").textContent = SPEEDS[ADV.speedIdx].toFixed(1) + "×";
+      var lines = ADV.latest.length ? ADV.latest : yearLines(ADV.year, profile);
+      el("advLines").innerHTML = lines.map(function (e) {
+        return '<div class="adv-line"><span class="la">' + e.age + '</span><div class="lc"><p class="lt">' + e.text + "</p>" +
+          (e.src ? '<span class="ls">' + e.src + "</span>" : "") + "</div></div>";
+      }).join("");
+      el("advScroll").scrollTop = 0;
+    }
+
+    function advanceOneYear() {
+      if (!ADV || ADV.inRecap || !profile || ADV.year >= ADV.lifespan) return;
+      var year = ADV.year + 1;
+      var def = FOCUS[ADV.focus];
+      Object.keys(def.bars).forEach(function (k) { ADV.bars[k] = clamp(ADV.bars[k] + def.bars[k], 0, 100); });
+      ADV.year = year;
+      ADV.latest = yearLines(year, profile);
+      // 同步旧 state / path，报告与旧渲染复用
+      ["career", "relation", "capital", "happy"].forEach(function (k) { state[k] = clamp(ADV.bars[k] / 10, 0, 10); });
+      lifeAdj += def.life;
+      if (year >= ADV.lifespan) {
+        finishAdvance();
+        return;
+      }
+      if (year > 0 && year % 10 === 0) {
+        showRecap();
+        return;
+      }
+      renderAdvance();
+      scheduleAdvance();
+    }
+
+    function yearMs() {
+      var years = Math.max(1, ADV.lifespan - 1);
+      var recaps = Math.floor(ADV.lifespan / 10);
+      return clamp((600000 - recaps * RECAP_MS) / years, 3600, 9200) / SPEEDS[ADV.speedIdx];
+    }
+    function scheduleAdvance() {
+      clearTimeout(ADV.timer);
+      ADV.timer = setTimeout(advanceOneYear, yearMs());
+    }
+
+    function focusTagline(c, focus, age) {
+      var leGap = (c.le || 73) - 73;
+      if (focus === "career") return { t: age + " 岁，" + c.zh + "高等教育毛入学率 " + f1(c.tert) + "%，你选择先把力气押在事业上。", s: "World Bank · 高等教育毛入学率" };
+      if (focus === "steady") return { t: age + " 岁，" + c.zh + "人均寿命 " + f1(c.le) + " 岁，和世界平均" + (leGap >= 1 ? "高出" : leGap <= -1 ? "低了" : "持平于") + " " + f1(Math.abs(leGap)) + " 岁；你走得稳，也走得久。", s: "World Bank · 预期寿命" };
+      if (focus === "family") return { t: age + " 岁，" + c.zh + "总和生育率 " + f1(c.fert) + "，你选的那条路，人比事重要。", s: "World Bank · 总和生育率" };
+      return { t: age + " 岁，" + c.zh + "医疗自费占 " + pct(c.oop) + "，你比别人更早开始注意身体。", s: "WHO GHED · 自费医疗占比" };
+    }
+
+    function showRecap() {
+      ADV.inRecap = true;
+      clearTimeout(ADV.timer);
+      var age = ADV.year, from = ADV.decadeBars, to = ADV.bars;
+      var deltas = {}, names = [];
+      Object.keys(BAR_NAMES).forEach(function (k) {
+        deltas[k] = Math.round(to[k] - from[k]);
+        names.push({ k: k, d: deltas[k] });
+      });
+      names.sort(function (a, b) { return b.d - a.d; });
+      var top = names[0];
+      var f = FOCUS[ADV.focus];
+      el("recapLabel").textContent = (age - 10) + "–" + (age - 1) + " 岁";
+      el("recapTitle").textContent = top.d >= 1
+        ? "这十年，你把力气放在" + f.label + "，「" + BAR_NAMES[top.k] + "」涨得最多。"
+        : "这十年没什么大变化，日子按原来的样子往前走。";
+      el("recapBars").innerHTML = advBarsHtml(to, deltas);
+      var r = profile.row;
+      el("recapStats").innerHTML =
+        '<div><b>' + f1(r.le) + '</b><span>平均寿命</span></div>' +
+        '<div><b>' + n0(r.gdp) + '</b><span>人均 GDP</span></div>' +
+        '<div><b>' + f1(r.happy) + '/10</b><span>生活满意度</span></div>';
+      el("recapEvents").innerHTML = ADV.latest.map(function (e) {
+        return '<div class="recap-ev"><b>' + e.age + '</b><span>' + e.text + "</span></div>";
+      }).join("");
+      el("recapFact").textContent = age >= 60
+        ? "活到 " + age + " 岁，已经越过了世界平均寿命 73.0 岁。"
+        : age >= 40 ? age + " 岁，剩下的大多是选择过之后的结果。" : age + " 岁，前面还有很长的路可以改。";
+      var tag = focusTagline(r, ADV.focus, age);
+      el("recapTagline").innerHTML = tag.t + "<em>" + tag.s + "</em>";
+      ADV.decisions.push({ age: age, label: f.label });
+      path.push({ age: age, label: f.label + " · " + BAR_NAMES[top.k] + (top.d >= 0 ? "+" : "") + top.d });
+      showView(recapView);
+      // 十年小结自动继续，也可点击跳过等待
+      clearTimeout(ADV.timer);
+      ADV.timer = setTimeout(resumeFromRecap, RECAP_MS / SPEEDS[ADV.speedIdx]);
+    }
+
+    function resumeFromRecap() {
+      if (!ADV) return;
+      ADV.inRecap = false;
+      ADV.decadeBars = { career: ADV.bars.career, relation: ADV.bars.relation, capital: ADV.bars.capital, happy: ADV.bars.happy };
+      showView(advanceView);
+      renderAdvance(true);
+      scheduleAdvance();
+    }
+
+    function finishAdvance() {
+      clearTimeout(ADV.timer);
+      ADV.inRecap = false;
+      // 报告摘要：按路径分布生成
+      var counts = {};
+      ADV.decisions.forEach(function (d) { counts[d.label] = (counts[d.label] || 0) + 1; });
+      var dom = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0];
+      var top = ["career", "relation", "capital", "happy"].sort(function (a, b) { return ADV.bars[b] - ADV.bars[a]; })[0];
+      var low = ["career", "relation", "capital", "happy"].sort(function (a, b) { return ADV.bars[a] - ADV.bars[b]; })[0];
+      var pathSummary = dom === "多拼一点" ? "事业上往前冲，关系上欠了一些。"
+        : dom === "多陪家人" ? "把很多时间给了身边的人。"
+        : dom === "顾着身体" ? "身体是你最不想辜负的事。" : "日子不算刺激，但也没怎么踩空。";
+      ADV.reportNote = "这一生，「" + BAR_NAMES[top] + "」最高，「" + BAR_NAMES[low] + "」最低。你这辈子做得最多的选择是「" + dom + "」，" + pathSummary;
+      renderReport();
+    }
+
+    el("advFocus").addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-focus]");
+      if (!b || !ADV) return;
+      var key = b.getAttribute("data-focus");
+      if (!FOCUS[key] || key === ADV.focus) return;
+      ADV.focus = key;
+      renderAdvance(true);
+      scheduleAdvance();
+    });
+    el("advSpeed").addEventListener("click", function () {
+      if (!ADV) return;
+      ADV.speedIdx = (ADV.speedIdx + 1) % SPEEDS.length;
+      el("advSpeed").textContent = SPEEDS[ADV.speedIdx].toFixed(1) + "×";
+      if (!ADV.inRecap) scheduleAdvance();
+    });
+    el("advNext").addEventListener("click", function () { advanceOneYear(); });
+    el("recapNext").addEventListener("click", resumeFromRecap);
 
     /* =========================================================
        7. 交互入口
@@ -1609,8 +2018,7 @@
 
     el("lifeBtn").addEventListener("click", function () {
       if (!profile) return;
-      showView(logView);
-      startLifeLog();
+      startAdvance();
     });
 
     el("logBtn").addEventListener("click", function () {
@@ -1619,6 +2027,8 @@
     });
 
     el("restartBtn").addEventListener("click", function () {
+      if (ADV && ADV.timer) clearTimeout(ADV.timer);
+      ADV = null;
       profile = null;
       LOG = null;
       logStarred = {};
