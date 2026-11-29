@@ -96,22 +96,25 @@
       border-radius: 18px;
       padding: 16px;
       background: #f8f9fc;
-      min-height: 118px;
+      min-height: 158px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 8px;
     }
     .draw-box .placeholder { font-size: 13px; color: #8b91a1; }
-    .result-name { font-family: "STKaiti", "KaiTi", serif; font-size: 24px; color: #24409b; }
+    .result-name { font-family: "STKaiti", "KaiTi", serif; font-size: 23px; color: #24409b; line-height: 1.2; }
+    .result-meta { font-size: 11px; color: #8b91a1; }
     .result-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px 12px;
-      font-size: 12px;
+      gap: 5px 12px;
+      font-size: 11px;
       color: #5d6575;
     }
-    .result-grid b { color: #1b2130; font-family: ui-monospace, monospace; font-size: 13px; }
+    .result-grid b { color: #1b2130; font-family: ui-monospace, monospace; font-size: 12px; }
+    .result-foot { font-size: 10px; color: #8b91a1; }
+    .result-insight { font-size: 11px; line-height: 1.55; color: #3f7d6e; }
     .draw-btn {
       width: 100%;
       min-height: 48px;
@@ -182,20 +185,25 @@
     </section>
   </main>
 
+  <script src="assets/countries_master.js"></script>
   <script>
     (function () {
       "use strict";
 
       /* Fallback if the master JSON cannot be loaded (e.g. file:// preview). */
       var FALLBACK = [
-        { code: "CHN", name: "中国", population: 1406585000, births: 9522580, gdpIntl: 29333, life: 78.0 },
-        { code: "IND", name: "印度", population: 1463865525, births: 24000000, gdpIntl: 11748, life: 72.2 },
-        { code: "USA", name: "美国", population: 342000000, births: 3600000, gdpIntl: 81000, life: 77.0 },
-        { code: "JPN", name: "日本", population: 123000000, births: 720000, gdpIntl: 33000, life: 84.0 },
-        { code: "BRA", name: "巴西", population: 213000000, births: 2500000, gdpIntl: 8500, life: 76.0 },
-        { code: "NGA", name: "尼日利亚", population: 224000000, births: 7500000, gdpIntl: 2200, life: 53.0 },
-        { code: "KEN", name: "肯尼亚", population: 55000000, births: 1900000, gdpIntl: 2100, life: 63.0 },
-        { code: "DEU", name: "德国", population: 84000000, births: 700000, gdpIntl: 52000, life: 81.0 }
+        { code: "IND", name: "印度", region: "South Asia", income: "Lower middle income", population: 1463865525, births: 23394035, gdpIntl: 11748, gdpFeel: 40643, life: 72.2, school: 7.8, fertility: 1.962, happy: 4.536, dataYear: 2025 },
+        { code: "CHN", name: "中国", region: "East Asia & Pacific", income: "Upper middle income", population: 1406585000, births: 9522580, gdpIntl: 29333, gdpFeel: 101482, life: 78.0, school: 9.0, fertility: 1.013, happy: 6.074, dataYear: 2025 },
+        { code: "NGA", name: "尼日利亚", region: "Sub-Saharan Africa", income: "Lower middle income", population: 237527782, births: 7717990, gdpIntl: 9532, gdpFeel: 32976, life: 54.6, school: null, fertility: 4.382, happy: 4.788, dataYear: 2025 },
+        { code: "IDN", name: "印度尼西亚", region: "East Asia & Pacific", income: "Upper middle income", population: 285721236, births: 4503538, gdpIntl: 17660, gdpFeel: 61096, life: 71.3, school: 9.1, fertility: 2.115, happy: 5.617, dataYear: 2025 },
+        { code: "USA", name: "美国", region: "North America", income: "High income", population: 341784857, births: 3622919, gdpIntl: 90027, gdpFeel: 311456, life: 78.9, school: 13.3, fertility: 1.6265, happy: 6.816, dataYear: 2025 },
+        { code: "BRA", name: "巴西", region: "Latin America & Caribbean", income: "Upper middle income", population: 212812405, births: 2582053, gdpIntl: 23433, gdpFeel: 81070, life: 76.0, school: 8.0, fertility: 1.614, happy: 6.634, dataYear: 2025 },
+        { code: "MEX", name: "墨西哥", region: "Latin America & Caribbean", income: "Upper middle income", population: 131946900, births: 2040427, gdpIntl: 25868, gdpFeel: 89495, life: 75.3, school: 10.2, fertility: 1.892, happy: 6.972, dataYear: 2025 },
+        { code: "KEN", name: "肯尼亚", region: "Sub-Saharan Africa", income: "Lower middle income", population: 57532493, births: 1551536, gdpIntl: 7016, gdpFeel: 24272, life: 63.8, school: 6.7, fertility: 3.167, happy: 4.674, dataYear: 2025 },
+        { code: "JPN", name: "日本", region: "East Asia & Pacific", income: "High income", population: 123366734, births: 703190, gdpIntl: 55422, gdpFeel: 191738, life: 84.0, school: 12.8, fertility: 1.15, happy: 6.13, dataYear: 2025 },
+        { code: "GBR", name: "英国", region: "Europe & Central Asia", income: "High income", population: 69487000, births: 687365, gdpIntl: 64606, gdpFeel: 223513, life: 81.4, school: 12.9, fertility: 1.551, happy: 6.694, dataYear: 2025 },
+        { code: "DEU", name: "德国", region: "Europe & Central Asia", income: "High income", population: 83491249, births: 676279, gdpIntl: 75407, gdpFeel: 260877, life: 80.8, school: 13.1, fertility: 1.36, happy: 6.882, dataYear: 2025 },
+        { code: "KOR", name: "韩国", region: "East Asia & Pacific", income: "High income", population: 51684564, births: 242917, gdpIntl: 63125, gdpFeel: 218387, life: 83.6, school: 13.7, fertility: 0.748, happy: 6.04, dataYear: 2025 }
       ];
 
       var list = FALLBACK;
@@ -204,13 +212,101 @@
       var placeholder = document.getElementById("drawPlaceholder");
       var cta = document.getElementById("cta");
 
+      var REGION_ZH = {
+        "East Asia & Pacific": "东亚与太平洋",
+        "Europe & Central Asia": "欧洲与中亚",
+        "Latin America & Caribbean": "拉美与加勒比",
+        "Middle East & North Africa": "中东与北非",
+        "Middle East, North Africa, Afghanistan & Pakistan": "中东与北非",
+        "North America": "北美",
+        "South Asia": "南亚",
+        "Sub-Saharan Africa": "撒哈拉以南非洲"
+      };
+      var INCOME_ZH = {
+        "High income": "高收入",
+        "Upper middle income": "中高收入",
+        "Lower middle income": "中低收入",
+        "Low income": "低收入"
+      };
+      var displayNames = null;
+      try {
+        if (typeof Intl !== "undefined" && Intl.DisplayNames) {
+          displayNames = new Intl.DisplayNames(["zh-CN"], { type: "region" });
+        }
+      } catch (e) {
+        displayNames = null;
+      }
+
+      function displayName(c) {
+        if (c.name) return c.name;
+        var n = c.nameEn || c.name_en || c.code;
+        if (displayNames && c.iso2) {
+          try {
+            var z = displayNames.of(c.iso2.toUpperCase());
+            if (z && z !== c.iso2.toUpperCase()) return z;
+          } catch (e) {}
+        }
+        return n;
+      }
+
+      function regionZh(v) {
+        v = (v || "").trim();
+        return REGION_ZH[v] || v;
+      }
+      function incomeZh(v) {
+        v = (v || "").trim();
+        return INCOME_ZH[v] || v;
+      }
+
       function fmtInt(v) {
         return v === null || v === undefined ? "—" : Math.round(v).toLocaleString("zh-CN");
+      }
+
+      function fmt1(v) {
+        return v === null || v === undefined ? "—" : Number(v).toFixed(1);
       }
 
       function fmtPop(v) {
         if (!v) return "—";
         return v >= 1e8 ? (v / 1e8).toFixed(2) + " 亿" : Math.round(v / 1e4).toLocaleString("zh-CN") + " 万";
+      }
+
+      function flattenRows(master) {
+        return master.countries.map(function (row) {
+          var m = row.metrics || {};
+          var yrs = row.metric_years || {};
+          return {
+            code: row.iso3,
+            iso2: row.iso2,
+            nameEn: row.name_en || row.nameEn,
+            region: row.region,
+            income: row.income_level || row.income,
+            population: m.population,
+            births: m.estimated_annual_births,
+            gdpIntl: m.gdp_ppp_current,
+            gdpFeel: m.gdp_ppp_rmb_feel,
+            life: m.life_exp_total,
+            school: m.mean_schooling_years,
+            fertility: m.fertility_rate,
+            happy: m.life_satisfaction,
+            dataYear: yrs.population || row.dataYear
+          };
+        });
+      }
+
+      function buildInsight(c) {
+        var parts = [];
+        var g = c.gdpIntl;
+        if (g !== null && g !== undefined) {
+          if (g >= 40000) parts.push("高收入起点，制度更能托住选择");
+          else if (g <= 6000) parts.push("低收入起点，多数选择要自己兜底");
+          else parts.push("机会与约束并存，选择的分量刚刚好");
+        }
+        if (c.life !== null && c.life !== undefined && c.life < 65) parts.push("预期寿命偏短，更早面对失去");
+        else if (c.school !== null && c.school !== undefined && c.school < 9) parts.push("受教育年限偏短，上升通道更窄");
+        else if (c.fertility !== null && c.fertility !== undefined && c.fertility >= 4) parts.push("高生育率社会，起跑线更拥挤");
+        else if (c.happy !== null && c.happy !== undefined && c.happy >= 6.5) parts.push("生活满意度较高，起点更温和");
+        return "起点解读：" + (parts.join("；") || "这是一个需要自己找答案的起点") + "。";
       }
 
       function pick() {
@@ -225,14 +321,21 @@
 
       function render(c) {
         placeholder.hidden = true;
+        var name = displayName(c);
+        var meta = [regionZh(c.region), incomeZh(c.income)].filter(Boolean).join(" · ");
         box.innerHTML =
-          '<span class="result-name">' + c.name + '</span>' +
+          '<span class="result-name">' + name + '</span>' +
+          (meta ? '<div class="result-meta">' + meta + '</div>' : '') +
           '<div class="result-grid">' +
             '<span>人口 <b>' + fmtPop(c.population) + '</b></span>' +
             '<span>年出生 <b>' + fmtInt(c.births) + '</b></span>' +
-            '<span>人均 GDP <b>' + fmtInt(c.gdpIntl) + '</b></span>' +
-            '<span>预期寿命 <b>' + (c.life ? c.life + " 岁" : "—") + '</b></span>' +
-          '</div>';
+            '<span>人均GDP <b>' + fmtInt(c.gdpIntl) + '</b></span>' +
+            '<span>预期寿命 <b>' + (c.life ? fmt1(c.life) + " 岁" : "—") + '</b></span>' +
+            '<span>平均受教育 <b>' + (c.school ? fmt1(c.school) + " 年" : "—") + '</b></span>' +
+            '<span>生活满意度 <b>' + (c.happy ? fmt1(c.happy) + "/10" : "—") + '</b></span>' +
+          '</div>' +
+          '<div class="result-foot">体感 ¥' + fmtInt(c.gdpFeel) + ' · 生育率 ' + fmt1(c.fertility) + ' · 数据年份 ' + (c.dataYear || "—") + '</div>' +
+          '<div class="result-insight">' + buildInsight(c) + '</div>';
         cta.href = "index.html?country=" + encodeURIComponent(c.code) + "#experience";
         cta.classList.add("ready");
         btn.textContent = "换一个国家";
@@ -240,12 +343,18 @@
 
       btn.addEventListener("click", function () { render(pick()); });
 
-      if (typeof fetch === "function" && location.protocol !== "file:") {
+      var embedded = window.COUNTRIES_MASTER;
+      if (embedded && Array.isArray(embedded.countries) && embedded.countries.length) {
+        list = embedded.countries.map(function (c) {
+          c.code = c.code || c.iso3;
+          return c;
+        });
+      } else if (typeof fetch === "function" && location.protocol !== "file:") {
         fetch("assets/countries_master.json")
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (master) {
             if (master && Array.isArray(master.countries) && master.countries.length) {
-              list = master.countries;
+              list = master.countries[0] && master.countries[0].metrics ? flattenRows(master) : master.countries;
             }
           })
           .catch(function () { list = FALLBACK; });
