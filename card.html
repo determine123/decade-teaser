@@ -170,6 +170,13 @@
     .dec-o { display: flex; flex-direction: column; gap: 5px; }
     .dec-o button { display: flex; align-items: flex-start; gap: 6px; width: 100%; text-align: left; padding: 7px 8px; border: 1px solid #eee4d3; border-radius: 8px; background: #fff; font-family: inherit; font-size: 10.5px; line-height: 1.45; color: #34322c; cursor: pointer; }
     .dec-o button:active { border-color: #b4702a; background: #fffdf7; }
+    .dec-facts { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 7px; }
+    .dec-facts span { padding: 2px 6px; border-radius: 999px; background: #f4efe4; color: #7d7566; font-size: 8.5px; font-family: ui-monospace, monospace; }
+    .dec-facts span b { color: #b4702a; font-weight: 600; }
+    .dec-o button span { display: block; min-width: 0; }
+    .dec-o button em { display: block; font-style: normal; }
+    .dec-o button small { display: block; margin-top: 2px; font-size: 8px; color: #b8ac97; letter-spacing: .01em; }
+    .dec-eff { display: block; margin-top: 5px; font-size: 8px; color: #7f9c92; font-family: ui-monospace, monospace; }
     .dec-o button i { font-style: normal; font-family: ui-monospace, monospace; font-size: 8.5px; color: #c6bba6; padding-top: 1px; }
     .dec-pick { margin: 2px 0 0; font-size: 10px; line-height: 1.6; color: #33403c; border-left: 2px solid #3f7d6e; background: #f4f8f6; padding: 7px 9px; border-radius: 0 7px 7px 0; }
     .dec-pick b { color: #3f7d6e; font-weight: 600; }
@@ -294,21 +301,6 @@
         <p class="log-note" id="logNote"></p>
         <div class="scroll" id="logScroll"><div class="log" id="logList"></div></div>
         <button type="button" class="btn" id="logBtn" disabled>先做完上面的抉择</button>
-      </section>
-
-      <section class="view" id="lifeView" hidden>
-        <div class="life-top"><b id="lifeCountry">—</b><span id="lifeStage">20 岁 · 桃李之年</span></div>
-        <div class="track" id="track"></div>
-        <div class="scroll" id="lifeScroll">
-          <div class="facts" id="lifeFacts"></div>
-          <p class="who" id="lifeWho"></p>
-          <p class="scene" id="lifeScene"></p>
-          <h2 class="life-q" id="lifeQ"></h2>
-          <div class="opts" id="lifeOpts"></div>
-          <div id="lifeRes"></div>
-          <p class="src-note" id="lifeSrc"></p>
-        </div>
-        <p class="life-hint" id="lifeHint">A / B / C 三条路 · 后面的十年由此分岔</p>
       </section>
 
       <section class="view" id="reportView" hidden>
@@ -841,7 +833,7 @@
       {
         name: "桃李之年", age: 20,
         facts: function (p) {
-          return [["高等教育入学", pct(p.row.tert)], ["平均受教育", f1(p.row.school) + " 年"], ["农业就业", pct(p.row.agri)]];
+          return [["高等教育毛入学", pct(p.row.tert)], ["平均受教育", f1(p.row.school) + " 年"], ["农业就业", pct(p.row.agri)]];
         },
         q: "20 岁，成年礼刚过。你面前是三条路，先走哪条？",
         src: "高等教育毛入学率 · 平均受教育年限 · 农业就业占比",
@@ -873,6 +865,13 @@
               return "你留在" + p.birthPlace.place + "。" + p.row.zh + "还有 " + pct(p.row.agri) +
                 " 的就业在农业里。土地不会让你暴富，但很少让你饿着；你也因此离家人最近。";
             }
+          },
+          {
+            label: "先成家，两个人一起往前", d: { relation: 2, happy: 1 }, life: 0.5,
+            out: function (p) {
+              return "你二十出头就结了婚。" + p.row.zh + "的人均 GDP 是 " + nf(p.row.gdp, 0) +
+                " 国际元——两个人分担房租和风险，比一个人硬扛更容易过下去。";
+            }
           }
         ]
       },
@@ -884,7 +883,9 @@
         q: "30 岁，社会开始问你：立住了吗？你先把什么立起来？",
         src: "总和生育率 · 女性童婚率 · 生活满意度（Gallup/WHR）",
         scene: function (p) {
-          return "十年前你选了「<b>" + (path[0] ? path[0].label : "离开家乡") + "</b>」。" + p.row.zh + "的人均 GDP 现在是 <b>" +
+          var p20 = null;
+          path.forEach(function (x) { if (x.age === 20) p20 = x; });
+          return "十年前，你选了「<b>" + (p20 ? p20.label : "离开家乡") + "</b>」。" + p.row.zh + "的人均 GDP 现在是 <b>" +
             nf(p.row.gdp, 0) + "</b> 国际元。同龄人开始分成两拨：一拨在算房贷，一拨在算汇率。";
         },
         opts: [
@@ -908,6 +909,13 @@
             out: function (p) {
               return "你去了另一个国家。" + p.row.zh + "的互联网普及率 " + pct(p.row.net, 0) +
                 "，你早在屏幕上见过那个世界；现在你要用肉身，去换一张居留许可。";
+            }
+          },
+          {
+            label: "什么都不变，先把日子过稳", d: { happy: 2, capital: 1 }, life: 0.4,
+            out: function (p) {
+              return "你没有换赛道，也没有换城市。" + p.row.zh + "的生活满意度是 " + f1(p.row.happy) +
+                "/10——不算高，但足够让人不想冒险。";
             }
           }
         ]
@@ -946,6 +954,13 @@
             out: function (p) {
               return "你把时间还给人。自付医疗支出占 " + pct(p.row.oop) + " 的现实提醒你：健康是这里最贵的一次开销，而陪伴不花钱。";
             }
+          },
+          {
+            label: "换个城市，把生活重启", d: { career: 2, happy: 1, relation: -1 }, life: 0.3,
+            out: function (p) {
+              return "你搬去了另一个城市。" + p.row.zh + "的城市化率是 " + pct(p.row.urban) +
+                "——你只是这股人流里，又一次重新开始的一个人。";
+            }
           }
         ]
       },
@@ -981,6 +996,13 @@
             out: function (p) {
               return "你开始带人。" + p.row.zh + "的自杀率是 " + f1(p.row.suic) + "/10 万，你比谁都清楚：一个人扛不住的时候，需要有人接住。";
             }
+          },
+          {
+            label: "把身体当成最后一笔投资", d: { happy: 2, career: -1 }, life: 1.8,
+            out: function (p) {
+              return "你开始锻炼、戒烟、按时体检。" + p.row.zh + "的吸烟率是 " + pct(p.row.smk) +
+                "，你从那个数字里走了出来。";
+            }
           }
         ]
       },
@@ -1014,6 +1036,12 @@
               return "你把一生写成了故事。" + p.row.zh + "的孩子如今平均要读 " + f1(p.row.school) +
                 " 年书——你的孙辈，起点已经和你不一样了。";
             }
+          },
+          {
+            label: "回到出生的地方", d: { relation: 2, happy: 2 }, life: 0.8,
+            out: function (p) {
+              return "你回到了" + p.birthPlace.place + "。走一圈，最后落脚的地方，是出发的地方。";
+            }
           }
         ]
       },
@@ -1045,13 +1073,19 @@
             out: function (p) {
               return "你说完这句，终于和二十岁的自己和解。那个从" + p.birthPlace.place + "出发的人，没有活成模板，但活成了自己。";
             }
+          },
+          {
+            label: "把话说完，不留遗憾", d: { relation: 2, happy: 2 }, life: 0.6,
+            out: function (p) {
+              return "你把该说的话都说完了。七十岁这年，你不再需要向任何人证明什么。";
+            }
           }
         ]
       }
     ];
 
     /* =========================================================
-       5.5 人生纪录（0–19 岁）
+       5.5 人生纪录（0–70 岁）
        ========================================================= */
     var EID = 0;
     function E(age, text, extra) {
@@ -1069,7 +1103,7 @@
       chaser: ["韧性者", "跌了也要爬起来"]
     };
 
-    var CHILD = null, logStarred = {};
+    var LOG = null, logStarred = {};
 
     function climateEntry(r) {
       var reg = r.region || "";
@@ -1082,6 +1116,7 @@
       return E(2, "天气越来越怪，长辈们开始用「以前不是这样」开头。", { src: src });
     }
 
+    /* ---------- 0–19 岁 ---------- */
     function childhoodEntries(stage, p) {
       var r = p.row, out = [];
       var u5 = r.u5 == null ? 39 : r.u5;
@@ -1142,7 +1177,7 @@
           { src: r.zh + " 每十万人有 " + f1(r.road) + " 人死于道路事故（WHO 2021）" }));
         out.push(E(18, "你成年了。",
           { more: "和你同年出生的" + r.zh + "孩子约有 " + n0(r.births) + " 个；这一年 " + r.zh + " 的人均 GDP 是 " + n0(r.gdp) + " 国际元，你家在" + p.quintileText + "。" }));
-        var key = (CHILD.picks.length ? CHILD.picks[CHILD.picks.length - 1].key : "");
+        var key = (LOG.picks.length ? LOG.picks[LOG.picks.length - 1].key : "");
         var end19 = {
           study: "你把这几年读完了，成绩不算好，但没有掉队。",
           work: "你在城里干了几年，学会了看人脸色，也攒下第一笔钱。",
@@ -1153,6 +1188,79 @@
           { src: r.zh + " 高等教育毛入学率 " + f1(r.tert) + "%（UNESCO / World Bank）" }));
       }
 
+      return out.reverse();
+    }
+
+    /* ---------- 20 岁之后的十年 ---------- */
+    function decadeEntries(idx, p) {
+      var r = p.row, s = state, out = [], zh = r.zh, gdp = n0(r.gdp);
+      if (idx === 0) {
+        out.push(E(21, "二十岁之后的第一件事，是学会自己交房租、自己看病、自己签合同。"));
+        if (s.career >= 5) out.push(E(23, "你把第一份工作做熟了，开始有人来问你的意见。",
+          { more: "在" + zh + "，人均 GDP 是 " + gdp + " 国际元——你能挣多少，先被这个数字框住。" }));
+        if (s.capital >= 5) out.push(E(24, "你攒下第一个整数，第一次认真算过利率和房租的回报。"));
+        out.push(E(25, "身边的朋友开始成双成对，你被问过很多次「什么时候」。",
+          { src: zh + " 总和生育率 " + f1(r.fert) + "（World Bank 2023）" }));
+        out.push(s.happy <= 3
+          ? E(26, "有一段时间你睡不好，白天靠外卖和短视频撑着。")
+          : E(26, "你第一次觉得，日子好像真的在往前走。"));
+        out.push(E(28, "你搬了 " + (s.capital >= 6 ? 3 : 2) + " 次家，最远的一次，离" + p.birthPlace.place + "有几百公里。"));
+        out.push(E(29, "二十岁的最后一年，你回头看了一眼，发现已经走出很远。"));
+      }
+      if (idx === 1) {
+        out.push(E(31, "三十岁这年，你开始被人叫「老师」，或者「哥 / 姐」。"));
+        out.push(s.relation >= 6
+          ? E(32, "你有了孩子。" + zh + "的总和生育率是 " + f1(r.fert) + "，你已经跑到平均值前面。")
+          : E(32, "你还没有孩子。" + zh + "的总和生育率是 " + f1(r.fert) + "——不生的不止你一个。"));
+        if (p.gender === "女" && s.relation >= 6) {
+          out.push(E(33, "生育仍然有风险：" + zh + "的孕产妇死亡率是 " + nf(r.mmr, 0) + "/10 万。", { src: "WHO / World Bank" }));
+        }
+        if (s.career >= 7) out.push(E(34, "你带了几个人，第一次为别人的失误向客户道歉。"));
+        out.push(E(35, "你开始按月给父母钱，也开始留意他们的体检单。"));
+        if (s.capital >= 7) out.push(E(36, "你付了首付。合同上那一串数字，是你前十年全部的证明。"));
+        out.push(E(38, s.happy <= 4
+          ? "某个加班到深夜的路口，你认真想过一次「要不要算了」。"
+          : "你在一个普通的周末，忽然觉得自己过得还不错。"));
+        out.push(E(39, "三十岁的最后一年，你不再向人解释自己在做什么。"));
+      }
+      if (idx === 2) {
+        out.push(E(41, "你第一次听不懂年轻人的流行语，笑了一下，没问。"));
+        if (s.career >= 7) out.push(E(43, "你成了别人嘴里的「前辈」，说话开始有人记。"));
+        out.push(E(44, "家里老人住了一次院。账单上自付的部分，让你记住了这个数：" + pct(r.oop) + "。",
+          { src: zh + " 自费医疗支出占比（WHO GHED）" }));
+        out.push(E(46, "你所在的地方，基尼系数是 " + nf(r.gini, 0) + "。你开始分得清「平均」和「多数」。",
+          { src: "World Bank" }));
+        out.push(E(47, s.happy <= 4
+          ? "有半年你都在问自己：一直在跑，是在追什么。"
+          : "你终于有余力，去做一件没有回报的事。"));
+        out.push(E(49, "四十岁的最后一年，你送走了一位长辈，也送走了一个旧的自己。"));
+      }
+      if (idx === 3) {
+        out.push(E(51, (p.motherAge + 51) > 85
+          ? "母亲走了。你第一次成了家里最年长的那一辈。"
+          : "父母都过了八十岁，你开始算还能陪他们多少次。"));
+        out.push(E(52, "体检报告上第一次出现「建议复查」。" + zh + "的吸烟率是 " + pct(r.smk) + "。", { src: "WHO" }));
+        if (s.career >= 7) out.push(E(54, "你把手里的事交给了别人，第一次允许自己缺席。"));
+        out.push(E(55, "你开始参加同龄人的葬礼。", { src: zh + " 的人均预期寿命 " + f1(r.le) + " 岁" }));
+        out.push(E(57, s.relation >= 6
+          ? "孩子成年了，搬出去住。房子安静得不像话。"
+          : "你养成一个习惯：每周给一个老朋友打电话。"));
+        out.push(E(59, "你重新捡起一件年轻时放下的事，这次不为了什么。"));
+      }
+      if (idx === 4) {
+        out.push(E(61, "你退休了。" + (r.le < 70 ? "在" + zh + "，能安稳退下来本身就是运气。" : "退休金不高，但够用。")));
+        out.push(E(63, "你每天走六千步。医生说，这是最便宜的药。"));
+        out.push(E(65, "你开始给年轻人讲过去的事，讲到一半发现自己记不清细节。"));
+        out.push(E(67, "同龄人里，有人已经不在了。你替他们多看了一眼这个世界。",
+          { src: "生命表推算：活到 67 岁的概率约 " + pct(surviveAt(p.curve, 67) * 100, 0) }));
+        out.push(E(69, "七十岁前的最后一年，你把想见的人都见了一遍。"));
+      }
+      if (idx === 5) {
+        out.push(E(71, "你活过了" + zh + "的平均寿命（" + f1(r.le) + " 岁）。从统计上说，这十年是白拿的。"));
+        out.push(E(74, "你已经比这个世界上大多数同龄人活得久。"));
+        out.push(E(78, "记忆开始不可靠。你把重要的事写在纸上，包括几个人的名字。"));
+        out.push(E(82, "你不再关心新闻，只关心窗外的天气，和今天谁要来。"));
+      }
       return out.reverse();
     }
 
@@ -1191,21 +1299,37 @@
       }
     ];
 
-    function makeDecision(i) {
+    function childDecision(i) {
       var d = CHILD_DECISIONS[i];
-      return { age: d.age, q: d.q, d: d.d, note: d.note, opts: d.opts, _picked: null };
+      return { kind: "child", age: d.age, q: d.q, d: d.d, note: d.note, opts: d.opts, _picked: null };
     }
 
-    function startChildhood() {
-      CHILD = {
-        stage: 0,
-        rows: childhoodEntries(0, profile),
-        decision: makeDecision(0),
-        picks: [],
-        trait: null,
-        seed: { career: 2, relation: 2, capital: 2, happy: 2 },
-        lifeAdj: 0
+    function stageDecision(i) {
+      var s = STAGES[i];
+      return {
+        kind: "stage", age: s.age, q: s.q, facts: s.facts(profile),
+        scene: s.scene ? s.scene(profile) : "",
+        note: function () { return "口径：" + s.src + "｜来源：World Bank WDI · WHO · OWID"; },
+        opts: s.opts, _picked: null
       };
+    }
+
+    function decisionFor(step) {
+      if (step <= 1) return childDecision(step);
+      if (step <= 7) return stageDecision(step - 2);
+      return null;
+    }
+
+    function entriesFor(step) {
+      if (step <= 2) return childhoodEntries(step, profile);
+      return decadeEntries(step - 3, profile);
+    }
+
+    function startLifeLog() {
+      state = { career: 2, relation: 2, capital: 2, happy: 2 };
+      path = [];
+      lifeAdj = 0;
+      LOG = { step: 0, rows: entriesFor(0), decision: decisionFor(0), picks: [], trait: null };
       profile.trait = null;
       logStarred = {};
       renderLog();
@@ -1229,16 +1353,29 @@
     function decisionHtml(dec, p) {
       var h = '<div class="dec">' +
         '<div class="dec-h"><b>重大抉择</b><span>' + dec.age + " 岁 · " + yOf(dec.age) + " 年</span></div>" +
-        '<p class="dec-q">' + dec.q + "</p>" +
-        '<p class="dec-d">' + dec.d(p) + "</p>";
+        '<p class="dec-q">' + dec.q + "</p>";
+      if (dec.facts) {
+        h += '<div class="dec-facts">' + dec.facts.map(function (f) {
+          return "<span>" + f[0] + " <b>" + f[1] + "</b></span>";
+        }).join("") + "</div>";
+      }
+      h += '<p class="dec-d">' + (dec.kind === "child" ? dec.d(p) : dec.scene) + "</p>";
+
       if (dec._picked == null) {
         h += '<div class="dec-o">' + dec.opts.map(function (o, i) {
-          return '<button type="button" data-opt="' + i + '"><i>' + (i + 1) + "</i><span>" + o.label + "</span></button>";
+          return '<button type="button" data-opt="' + i + '"><i>' + (i + 1) + '</i><span><em>' + o.label + "</em>" +
+            (o.d ? "<small>" + hintOf(o) + "</small>" : "") + "</span></button>";
         }).join("") + "</div>";
       } else {
         var o = dec.opts[dec._picked], t = TRAITS[o.key];
         h += '<p class="dec-pick"><b>已选 ' + (dec._picked + 1) + " · " + o.label + "</b><br>" +
-          (t ? "气质偏向「" + t[0] + "」——" + t[1] + "。" : (o.after || "")) + "</p>";
+          (dec.kind === "child"
+            ? (t ? "气质偏向「" + t[0] + "」——" + t[1] + "。" : (o.after || ""))
+            : o.out(p)) ;
+        if (dec.kind === "stage" && dec._delta) {
+          h += '<span class="dec-eff">' + deltaText(dec._delta) + " · 寿命 " + (o.life >= 0 ? "+" : "") + o.life.toFixed(1) + " 年 · 已按该国水平修正</span>";
+        }
+        h += "</p>";
       }
       h += '<p class="dec-f">' + dec.note(p) + "</p></div>";
       return h;
@@ -1253,33 +1390,41 @@
       el("logNote").innerHTML = "最新的在前 · 点选一行加 ☆" + (stars ? "（已标 <b>" + stars + "</b> 条）" : "") +
         " · 在" + r.zh + "，除了你还有 <b>" + mine + "</b> 人";
 
-      el("logList").innerHTML = (CHILD.decision ? decisionHtml(CHILD.decision, p) : "") +
-        CHILD.rows.map(rowHtml).join("");
-      el("logBtn").disabled = !!CHILD.decision;
-      el("logBtn").textContent = CHILD.decision ? "先做完上面的抉择" : "走到 20 岁";
+      el("logList").innerHTML = (LOG.decision ? decisionHtml(LOG.decision, p) : "") +
+        LOG.rows.map(rowHtml).join("");
+      el("logBtn").disabled = !!LOG.decision;
+      el("logBtn").textContent = LOG.decision ? "先做完上面的抉择" : "查看回访报告";
     }
 
-    function advanceChildhood() {
-      CHILD.stage++;
-      var batch = childhoodEntries(CHILD.stage, profile);
-      CHILD.rows = batch.concat(CHILD.rows);
-      CHILD.decision = CHILD.stage === 1 ? makeDecision(1) : null;
-      if (CHILD.stage === 2) profile.trait = CHILD.trait;
+    function advanceLog() {
+      LOG.step++;
+      LOG.rows = entriesFor(LOG.step).concat(LOG.rows);
+      LOG.decision = decisionFor(LOG.step);
       renderLog();
       el("logScroll").scrollTop = 0;
     }
 
-    function pickChild(i) {
-      var dec = CHILD.decision;
+    function pickOption(i) {
+      var dec = LOG.decision;
       if (!dec || dec._picked != null) return;
       var o = dec.opts[i];
       dec._picked = i;
-      Object.keys(o.d).forEach(function (k) { CHILD.seed[k] = Math.min(10, CHILD.seed[k] + o.d[k]); });
-      CHILD.lifeAdj += (o.life || 0);
-      if (dec.age === 2) CHILD.trait = { name: TRAITS[o.key][0], note: TRAITS[o.key][1] };
-      CHILD.picks.push({ age: dec.age, label: o.label, key: o.key });
+      if (dec.kind === "child") {
+        Object.keys(o.d).forEach(function (k) { state[k] = Math.min(10, state[k] + o.d[k]); });
+        lifeAdj += (o.life || 0);
+        if (dec.age === 2) LOG.trait = { name: TRAITS[o.key][0], note: TRAITS[o.key][1] };
+        profile.trait = LOG.trait;
+        LOG.picks.push({ age: dec.age, label: o.label, key: o.key });
+      } else {
+        var d = adjDelta(o.d);
+        dec._delta = d;
+        Object.keys(d).forEach(function (k) { state[k] = Math.min(10, state[k] + d[k]); });
+        lifeAdj += (o.life || 0);
+        LOG.picks.push({ age: dec.age, label: o.label });
+      }
+      path.push({ age: dec.age, label: o.label });
       renderLog();
-      setTimeout(advanceChildhood, 1200);
+      setTimeout(advanceLog, dec.kind === "child" ? 1200 : 1700);
     }
 
     document.getElementById("logList").addEventListener("click", function (e) {
@@ -1288,12 +1433,12 @@
       if (more) {
         var lid = more.closest(".lg").getAttribute("data-id");
         var hit = null;
-        CHILD.rows.forEach(function (x) { if (x._id === lid) hit = x; });
+        LOG.rows.forEach(function (x) { if (x._id === lid) hit = x; });
         if (hit) { hit.open = !hit.open; renderLog(); }
         return;
       }
       var opt = t.closest && t.closest("[data-opt]");
-      if (opt) { pickChild(Number(opt.getAttribute("data-opt"))); return; }
+      if (opt) { pickOption(Number(opt.getAttribute("data-opt"))); return; }
       var row = t.closest && t.closest(".lg");
       if (!row) return;
       var id = row.getAttribute("data-id");
@@ -1306,16 +1451,15 @@
        ========================================================= */
     var state = { career: 2, relation: 2, capital: 2, happy: 2 };
     var profile = null;
-    var stageIndex = 0;
     var path = [];
     var lifeAdj = 0;
 
     var el = function (id) { return document.getElementById(id); };
     var drawView = el("drawView"), birthView = el("birthView"), logView = el("logView"),
-      lifeView = el("lifeView"), reportView = el("reportView");
+      reportView = el("reportView");
 
     function showView(v) {
-      [drawView, birthView, logView, lifeView, reportView].forEach(function (x) { x.hidden = x !== v; });
+      [drawView, birthView, logView, reportView].forEach(function (x) { x.hidden = x !== v; });
     }
 
     function barsHtml(compact) {
@@ -1354,64 +1498,6 @@
       return Object.keys(d).map(function (k) { return names[k] + " +" + Math.round(d[k]); }).join(" · ");
     }
 
-    function renderStage() {
-      var s = STAGES[stageIndex];
-      el("lifeCountry").textContent = profile.name + " · " + profile.row.zh;
-      el("lifeStage").textContent = s.age + " 岁 · " + s.name;
-      el("track").innerHTML = STAGES.map(function (t, i) {
-        return '<b class="' + (i === stageIndex ? "cur" : (i < stageIndex ? "done" : "")) + '">' + t.age + "</b>";
-      }).join("");
-      el("lifeFacts").innerHTML = s.facts(profile).map(function (f) {
-        return "<span>" + f[0] + " <b>" + f[1] + "</b></span>";
-      }).join("");
-      el("lifeWho").innerHTML = profile.gender + " · " + profile.birthPlace.phrase + " · " + profile.quintileText +
-        " · " + (profile.siblings.length ? "家里 " + profile.siblings.length + " 个兄姊" : "家里第一个孩子") +
-        (profile.trait ? " · 童年偏向「" + profile.trait.name + "」" : "");
-      el("lifeScene").innerHTML = s.scene ? s.scene(profile) : "";
-      el("lifeSrc").textContent = "口径：" + s.src + "｜来源：World Bank WDI · WHO · OWID";
-      el("lifeHint").hidden = false;
-      el("lifeQ").textContent = s.q;
-      el("lifeOpts").innerHTML = s.opts.map(function (o, i) {
-        return '<button type="button" data-i="' + i + '"><i>' + "ABC"[i] + "</i><span><em>" + o.label + "</em><small>" + hintOf(o) + "</small></span></button>";
-      }).join("");
-      el("lifeRes").innerHTML = "";
-      Array.prototype.forEach.call(el("lifeOpts").children, function (b) {
-        b.addEventListener("click", function () { choose(Number(b.getAttribute("data-i"))); });
-      });
-      el("lifeScroll").scrollTop = 0;
-    }
-
-    function choose(i) {
-      var s = STAGES[stageIndex];
-      var opt = s.opts[i];
-      var d = adjDelta(opt.d);
-      Object.keys(d).forEach(function (k) { state[k] = Math.min(10, state[k] + d[k]); });
-      lifeAdj += (opt.life || 0);
-      path.push({ age: s.age, label: opt.label });
-
-      var btns = el("lifeOpts").querySelectorAll("button");
-      Array.prototype.forEach.call(btns, function (b, bi) {
-        b.disabled = true;
-        b.classList.add(bi === i ? "chosen" : "done");
-      });
-
-      el("lifeHint").hidden = true;
-      var last = stageIndex === STAGES.length - 1;
-      el("lifeRes").innerHTML =
-        '<div class="res">' +
-          '<div class="res-tag">' + (s.age + 10) + " 岁回访</div>" +
-          "<p>" + opt.out(profile) + "</p>" +
-          '<div class="delta">本次所得：<b>' + deltaText(d) + "</b> · 已按该国发展水平与不平等程度修正</div>" +
-          barsHtml() +
-          '<button type="button" class="btn small" id="nextBtn" style="margin-top:9px">' + (last ? "生成回访报告" : "下一个十年") + "</button>" +
-        "</div>";
-      el("nextBtn").addEventListener("click", function () {
-        if (last) renderReport();
-        else { stageIndex += 1; renderStage(); }
-      });
-      setTimeout(function () { el("lifeScroll").scrollTop = el("lifeScroll").scrollHeight; }, 30);
-    }
-
     function renderReport() {
       var p = profile, row = p.row;
       var life = Math.max(71, Math.min(102, p.life + lifeAdj * 0.6 + rnd(-1, 1)));
@@ -1428,7 +1514,7 @@
       el("reportBody").innerHTML =
         '<h2 class="rep-h">人生回访报告</h2>' +
         '<p class="rep-sub">' + p.name + " · " + p.birthPlace.phrase +
-          (p.trait ? " · 童年「" + p.trait.name + "」" : "") + " · 从 20 岁走到 70 岁</p>" +
+          (p.trait ? " · 童年「" + p.trait.name + "」" : "") + " · 从出生走到最后</p>" +
         barsHtml() +
         '<p class="rep-luck">按你所在国家的死亡率曲线，加上这一生的选择，你大约会活到 <b>' + f1(life) + " 岁</b>；" +
           row.zh + "的平均是 " + f1(row.le) + " 岁，世界平均 73.0 岁。" + (rankLife ? (rankLife.belowPct >= 50 ? "比全球 " + rankLife.belowPct + "% 的国家更长寿。" : "只比全球 " + rankLife.belowPct + "% 的国家更长寿。") : "") + "</p>" +
@@ -1524,26 +1610,17 @@
     el("lifeBtn").addEventListener("click", function () {
       if (!profile) return;
       showView(logView);
-      startChildhood();
+      startLifeLog();
     });
 
     el("logBtn").addEventListener("click", function () {
-      if (!CHILD || CHILD.decision) return;
-      state = {
-        career: CHILD.seed.career, relation: CHILD.seed.relation,
-        capital: CHILD.seed.capital, happy: CHILD.seed.happy
-      };
-      stageIndex = 0;
-      path = CHILD.picks.map(function (x) { return { age: x.age, label: x.label }; });
-      lifeAdj = CHILD.lifeAdj || 0;
-      profile.trait = CHILD.trait;
-      showView(lifeView);
-      renderStage();
+      if (!LOG || LOG.decision) return;
+      renderReport();
     });
 
     el("restartBtn").addEventListener("click", function () {
       profile = null;
-      CHILD = null;
+      LOG = null;
       logStarred = {};
       showView(drawView);
     });
