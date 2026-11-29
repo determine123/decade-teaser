@@ -13,12 +13,12 @@
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
       display: grid;
       place-items: center;
-      padding: 24px 12px;
+      padding: 34px 12px 24px;
     }
     .stage-label { position: fixed; top: 10px; left: 0; right: 0; text-align: center; font-size: 11px; color: #5d6575; letter-spacing: .08em; z-index: 5; }
 
     /* ---------- 卡片三层结构 ---------- */
-    .card { position: relative; width: min(100%, 375px); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 26px; box-shadow: 0 18px 50px rgba(27,33,48,.18); background: #f5f4ef; }
+    .card { position: relative; width: min(100%, 405px); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 26px; box-shadow: 0 18px 50px rgba(27,33,48,.18); background: #f5f4ef; }
     .bg-layer { position: absolute; inset: 0; background: #f5f4ef; }
     .bg-layer::before, .bg-layer::after { content: ""; position: absolute; border-radius: 50%; }
     .bg-layer::before { width: 270px; height: 270px; right: -100px; top: -80px; background: radial-gradient(circle at 40% 40%, #e6eaf7, #f2f4fa 70%); }
@@ -235,7 +235,7 @@
           <div id="lifeRes"></div>
           <p class="src-note" id="lifeSrc"></p>
         </div>
-        <p class="life-hint">A / B / C 三条路 · 后面的十年由此分岔</p>
+        <p class="life-hint" id="lifeHint">A / B / C 三条路 · 后面的十年由此分岔</p>
       </section>
 
       <section class="view" id="reportView" hidden>
@@ -1040,6 +1040,7 @@
         " · " + (profile.siblings.length ? "家里 " + profile.siblings.length + " 个兄姊" : "家里第一个孩子");
       el("lifeScene").innerHTML = s.scene ? s.scene(profile) : "";
       el("lifeSrc").textContent = "口径：" + s.src + "｜来源：World Bank WDI · WHO · OWID";
+      el("lifeHint").hidden = false;
       el("lifeQ").textContent = s.q;
       el("lifeOpts").innerHTML = s.opts.map(function (o, i) {
         return '<button type="button" data-i="' + i + '"><i>' + "ABC"[i] + "</i><span><em>" + o.label + "</em><small>" + hintOf(o) + "</small></span></button>";
@@ -1065,6 +1066,7 @@
         b.classList.add(bi === i ? "chosen" : "done");
       });
 
+      el("lifeHint").hidden = true;
       var last = stageIndex === STAGES.length - 1;
       el("lifeRes").innerHTML =
         '<div class="res">' +
