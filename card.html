@@ -15,136 +15,72 @@
       place-items: center;
       padding: 24px 12px;
     }
-    .stage-label {
-      position: fixed;
-      top: 12px;
-      left: 0; right: 0;
-      text-align: center;
-      font-size: 12px;
-      color: #5d6575;
-      letter-spacing: .08em;
-    }
-    .card {
-      position: relative;
-      width: min(100%, 375px);
-      aspect-ratio: 9 / 16;
-      overflow: hidden;
-      border-radius: 28px;
-      box-shadow: 0 18px 50px rgba(27, 33, 48, .18);
-      background: #f5f4ef;
-    }
-    /* Layer 1: restrained background */
-    .bg-layer {
-      position: absolute;
-      inset: 0;
-      background: #f5f4ef;
-    }
-    .bg-layer::before,
-    .bg-layer::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      background: #e6eaf7;
-    }
+    .stage-label { position: fixed; top: 12px; left: 0; right: 0; text-align: center; font-size: 12px; color: #5d6575; letter-spacing: .08em; }
+    .card { position: relative; width: min(100%, 375px); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 28px; box-shadow: 0 18px 50px rgba(27,33,48,.18); background: #f5f4ef; }
+    .bg-layer { position: absolute; inset: 0; background: #f5f4ef; }
+    .bg-layer::before, .bg-layer::after { content: ""; position: absolute; border-radius: 50%; background: #e6eaf7; }
     .bg-layer::before { width: 260px; height: 260px; right: -90px; top: -70px; }
     .bg-layer::after { width: 180px; height: 180px; left: -70px; bottom: -60px; }
-    /* Layer 2: solid colour mask extending over the whole card */
-    .mask-layer {
-      position: absolute;
-      inset: 0;
-      background: rgba(245, 244, 239, .82);
-    }
-    /* Layer 3: custom content with clear rounded border */
+    .mask-layer { position: absolute; inset: 0; background: rgba(245,244,239,.82); }
     .content-layer {
-      position: absolute;
-      inset: 18px;
-      border: 1px solid #cdd3e4;
-      border-radius: 24px;
-      background: #fff;
-      padding: 22px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      position: absolute; inset: 18px;
+      border: 1px solid #cdd3e4; border-radius: 24px;
+      background: #fff; padding: 20px 20px 16px;
+      display: flex; flex-direction: column; gap: 12px;
     }
-    .card-head { display: flex; align-items: center; gap: 12px; }
-    .icon {
-      width: 58px; height: 58px;
-      border-radius: 50%;
-      border: 1px solid #24409b;
-      display: grid; place-items: center;
-      flex: 0 0 auto;
-    }
-    .icon svg { width: 42px; height: 42px; }
-    h1 {
-      margin: 0;
-      font-family: "STKaiti", "KaiTi", serif;
-      font-size: 32px;
-      line-height: 1.1;
-      letter-spacing: .04em;
-      color: #24409b;
-    }
-    .sub { margin: 3px 0 0; font-size: 12px; color: #5d6575; }
-    .intro {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.65;
-      color: #5d6575;
-    }
-    .draw-box {
-      margin-top: auto;
-      border: 1px solid #d9dce8;
-      border-radius: 18px;
-      padding: 16px;
-      background: #f8f9fc;
-      min-height: 158px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 8px;
-    }
+    .card-head { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+    .icon { width: 54px; height: 54px; border-radius: 50%; border: 1px solid #24409b; display: grid; place-items: center; flex: 0 0 auto; }
+    .icon svg { width: 40px; height: 40px; }
+    h1 { margin: 0; font-family: "STKaiti", "KaiTi", serif; font-size: 30px; line-height: 1.1; letter-spacing: .04em; color: #24409b; }
+    .sub { margin: 2px 0 0; font-size: 11px; color: #5d6575; }
+    .intro { margin: 0; font-size: 13px; line-height: 1.6; color: #5d6575; flex: 0 0 auto; }
+    .foot { font-size: 10px; color: #8b91a1; text-align: center; flex: 0 0 auto; }
+    [hidden] { display: none !important; }
+
+    /* draw view */
+    #drawView, #lifeView, #reportView { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+    .draw-box { border: 1px solid #d9dce8; border-radius: 18px; padding: 14px; background: #f8f9fc; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 7px; overflow-y: auto; }
     .draw-box .placeholder { font-size: 13px; color: #8b91a1; }
-    .result-name { font-family: "STKaiti", "KaiTi", serif; font-size: 23px; color: #24409b; line-height: 1.2; }
+    .result-name { font-family: "STKaiti", "KaiTi", serif; font-size: 22px; color: #24409b; line-height: 1.2; }
     .result-meta { font-size: 11px; color: #8b91a1; }
-    .result-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px 12px;
-      font-size: 11px;
-      color: #5d6575;
-    }
+    .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; font-size: 11px; color: #5d6575; }
     .result-grid b { color: #1b2130; font-family: ui-monospace, monospace; font-size: 12px; }
     .result-foot { font-size: 10px; color: #8b91a1; }
-    .result-insight { font-size: 11px; line-height: 1.55; color: #3f7d6e; }
-    .draw-btn {
-      width: 100%;
-      min-height: 48px;
-      border: 0;
-      border-radius: 999px;
-      background: #24409b;
-      color: #fff;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .result-insight { font-size: 11px; line-height: 1.5; color: #3f7d6e; }
+
+    .draw-btn { width: 100%; min-height: 44px; border: 0; border-radius: 999px; background: #24409b; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; flex: 0 0 auto; }
     .draw-btn:active { transform: scale(.985); }
-    .cta {
-      display: block;
-      width: 100%;
-      min-height: 46px;
-      border: 1px solid #24409b;
-      border-radius: 999px;
-      color: #24409b;
-      background: #fff;
-      text-align: center;
-      line-height: 44px;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
-      pointer-events: none;
-      opacity: .45;
-    }
-    .cta.ready { pointer-events: auto; opacity: 1; background: #24409b; color: #fff; }
-    .foot { font-size: 10px; color: #8b91a1; text-align: center; }
+    .cta { width: 100%; min-height: 42px; border: 1px solid #24409b; border-radius: 999px; background: #fff; color: #24409b; font-size: 14px; font-weight: 600; cursor: pointer; flex: 0 0 auto; opacity: .45; }
+    .cta.ready { background: #24409b; color: #fff; opacity: 1; }
+
+    /* life view */
+    .life-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex: 0 0 auto; }
+    .life-head strong { font-family: "STKaiti", "KaiTi", serif; font-size: 16px; color: #24409b; }
+    .life-head span { font-size: 11px; color: #5d6575; }
+    .life-track { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; flex: 0 0 auto; }
+    .life-track b { display: block; text-align: center; padding: 3px 0; border: 1px solid #d9dce8; border-radius: 4px; font-family: ui-monospace, monospace; font-size: 10px; color: #8b91a1; font-weight: 400; }
+    .life-track b.done { border-color: rgba(36,64,155,.35); color: #24409b; background: rgba(36,64,155,.06); }
+    .life-track b.current { background: #24409b; color: #fff; border-color: #24409b; }
+    .life-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 2px; }
+    .life-context { margin: 0 0 8px; font-size: 11px; line-height: 1.5; color: #8b91a1; }
+    .life-question { margin: 0 0 10px; font-family: "STKaiti", "KaiTi", serif; font-size: 17px; line-height: 1.45; color: #1b2130; }
+    .life-options { display: flex; flex-direction: column; gap: 7px; }
+    .life-options button { text-align: left; padding: 9px 11px; border: 1px solid #d9dce8; border-radius: 10px; background: #f8f9fc; color: #1b2130; font-size: 12px; line-height: 1.4; cursor: pointer; }
+    .life-options button:hover:not(:disabled) { border-color: #24409b; color: #24409b; }
+    .life-options button:disabled { opacity: .45; cursor: default; }
+    .life-result { margin-top: 10px; padding: 10px 12px; border-left: 2px solid #3f7d6e; background: rgba(63,125,110,.07); font-size: 12px; line-height: 1.6; }
+    .life-result strong { display: block; color: #24409b; font-size: 11px; margin-bottom: 4px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .chips span { padding: 3px 8px; border: 1px solid #d9dce8; border-radius: 999px; font-size: 10px; color: #5d6575; }
+    .next-btn { width: 100%; min-height: 38px; margin-top: 10px; border: 0; border-radius: 999px; background: #24409b; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+    /* report view */
+    .report-box { flex: 1 1 auto; min-height: 0; overflow-y: auto; border: 1px solid #d9dce8; border-radius: 14px; padding: 14px; background: #f8f9fc; }
+    .report-box h2 { margin: 0 0 8px; font-family: "STKaiti", "KaiTi", serif; font-size: 20px; color: #24409b; }
+    .report-box p { margin: 6px 0; font-size: 12px; line-height: 1.6; color: #5d6575; }
+    .report-path { font-family: ui-monospace, monospace; font-size: 10px !important; color: #8b91a1 !important; }
+    .report-note { font-family: "STKaiti", "KaiTi", serif; font-size: 14px !important; color: #1b2130 !important; }
+
     @media (max-width: 420px) {
       body { padding: 0; }
       .card { width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; }
@@ -153,7 +89,7 @@
   </style>
 </head>
 <body>
-  <div class="stage-label">抖音兴趣卡 · 9:16 预览</div>
+  <div class="stage-label">抖音兴趣卡 · 9:16 预览 · 卡内完成体验</div>
 
   <main class="card" aria-label="人生十年兴趣卡">
     <div class="bg-layer" aria-hidden="true"></div>
@@ -173,14 +109,35 @@
         </div>
       </div>
 
-      <p class="intro">同一秒出生的人，起点却不同。抽一个国家，看看你的十年从哪里开始。</p>
+      <p class="intro" id="introText">同一秒出生的人，起点却不同。抽一个国家，在卡里走完你的七个十年。</p>
 
-      <div class="draw-box" id="drawBox" aria-live="polite">
-        <span class="placeholder" id="drawPlaceholder">点击下方按钮，抽取你的出生地</span>
+      <div id="drawView">
+        <div class="draw-box" id="drawBox" aria-live="polite">
+          <span class="placeholder" id="drawPlaceholder">点击下方按钮，抽取你的出生地</span>
+        </div>
+        <button type="button" class="draw-btn" id="drawBtn">抽取出生地</button>
+        <button type="button" class="cta" id="cta" disabled>开启人生</button>
       </div>
 
-      <button type="button" class="draw-btn" id="drawBtn">抽取出生地</button>
-      <a class="cta" id="cta" href="index.html#experience">开启人生</a>
+      <div id="lifeView" hidden>
+        <div class="life-head">
+          <strong id="lifeCountry">—</strong>
+          <span id="lifeStage">桃李之年 · 20 岁</span>
+        </div>
+        <div class="life-track" id="lifeTrack"></div>
+        <div class="life-scroll">
+          <p class="life-context" id="lifeContext"></p>
+          <h2 class="life-question" id="lifeQuestion"></h2>
+          <div class="life-options" id="lifeOptions"></div>
+          <div class="life-result" id="lifeResult" hidden></div>
+        </div>
+      </div>
+
+      <div id="reportView" hidden>
+        <div class="report-box" id="reportBox"></div>
+        <button type="button" class="draw-btn" id="restartBtn">重新抽取</button>
+      </div>
+
       <div class="foot">数据：World Bank / WHO / OWID 公开统计</div>
     </section>
   </main>
@@ -190,52 +147,135 @@
     (function () {
       "use strict";
 
-      /* Fallback if the master JSON cannot be loaded (e.g. file:// preview). */
       var FALLBACK = [
-        { code: "IND", name: "印度", region: "South Asia", income: "Lower middle income", population: 1463865525, births: 23394035, gdpIntl: 11748, gdpFeel: 40643, life: 72.2, school: 7.8, fertility: 1.962, happy: 4.536, dataYear: 2025 },
-        { code: "CHN", name: "中国", region: "East Asia & Pacific", income: "Upper middle income", population: 1406585000, births: 9522580, gdpIntl: 29333, gdpFeel: 101482, life: 78.0, school: 9.0, fertility: 1.013, happy: 6.074, dataYear: 2025 },
-        { code: "NGA", name: "尼日利亚", region: "Sub-Saharan Africa", income: "Lower middle income", population: 237527782, births: 7717990, gdpIntl: 9532, gdpFeel: 32976, life: 54.6, school: null, fertility: 4.382, happy: 4.788, dataYear: 2025 },
-        { code: "IDN", name: "印度尼西亚", region: "East Asia & Pacific", income: "Upper middle income", population: 285721236, births: 4503538, gdpIntl: 17660, gdpFeel: 61096, life: 71.3, school: 9.1, fertility: 2.115, happy: 5.617, dataYear: 2025 },
-        { code: "USA", name: "美国", region: "North America", income: "High income", population: 341784857, births: 3622919, gdpIntl: 90027, gdpFeel: 311456, life: 78.9, school: 13.3, fertility: 1.6265, happy: 6.816, dataYear: 2025 },
-        { code: "BRA", name: "巴西", region: "Latin America & Caribbean", income: "Upper middle income", population: 212812405, births: 2582053, gdpIntl: 23433, gdpFeel: 81070, life: 76.0, school: 8.0, fertility: 1.614, happy: 6.634, dataYear: 2025 },
-        { code: "MEX", name: "墨西哥", region: "Latin America & Caribbean", income: "Upper middle income", population: 131946900, births: 2040427, gdpIntl: 25868, gdpFeel: 89495, life: 75.3, school: 10.2, fertility: 1.892, happy: 6.972, dataYear: 2025 },
-        { code: "KEN", name: "肯尼亚", region: "Sub-Saharan Africa", income: "Lower middle income", population: 57532493, births: 1551536, gdpIntl: 7016, gdpFeel: 24272, life: 63.8, school: 6.7, fertility: 3.167, happy: 4.674, dataYear: 2025 },
-        { code: "JPN", name: "日本", region: "East Asia & Pacific", income: "High income", population: 123366734, births: 703190, gdpIntl: 55422, gdpFeel: 191738, life: 84.0, school: 12.8, fertility: 1.15, happy: 6.13, dataYear: 2025 },
-        { code: "GBR", name: "英国", region: "Europe & Central Asia", income: "High income", population: 69487000, births: 687365, gdpIntl: 64606, gdpFeel: 223513, life: 81.4, school: 12.9, fertility: 1.551, happy: 6.694, dataYear: 2025 },
-        { code: "DEU", name: "德国", region: "Europe & Central Asia", income: "High income", population: 83491249, births: 676279, gdpIntl: 75407, gdpFeel: 260877, life: 80.8, school: 13.1, fertility: 1.36, happy: 6.882, dataYear: 2025 },
-        { code: "KOR", name: "韩国", region: "East Asia & Pacific", income: "High income", population: 51684564, births: 242917, gdpIntl: 63125, gdpFeel: 218387, life: 83.6, school: 13.7, fertility: 0.748, happy: 6.04, dataYear: 2025 }
+        { code: "IND", name: "印度", iso2: "IN", region: "South Asia", income: "Lower middle income", population: 1463865525, births: 23394035, gdpIntl: 11748, gdpFeel: 40643, life: 72.2, school: 7.8, fertility: 1.962, happy: 4.536, dataYear: 2025 },
+        { code: "CHN", name: "中国", iso2: "CN", region: "East Asia & Pacific", income: "Upper middle income", population: 1406585000, births: 9522580, gdpIntl: 29333, gdpFeel: 101482, life: 78.0, school: 9.0, fertility: 1.013, happy: 6.074, dataYear: 2025 },
+        { code: "NGA", name: "尼日利亚", iso2: "NG", region: "Sub-Saharan Africa", income: "Lower middle income", population: 237527782, births: 7717990, gdpIntl: 9532, gdpFeel: 32976, life: 54.6, school: null, fertility: 4.382, happy: 4.788, dataYear: 2025 },
+        { code: "IDN", name: "印度尼西亚", iso2: "ID", region: "East Asia & Pacific", income: "Upper middle income", population: 285721236, births: 4503538, gdpIntl: 17660, gdpFeel: 61096, life: 71.3, school: 9.1, fertility: 2.115, happy: 5.617, dataYear: 2025 },
+        { code: "USA", name: "美国", iso2: "US", region: "North America", income: "High income", population: 341784857, births: 3622919, gdpIntl: 90027, gdpFeel: 311456, life: 78.9, school: 13.3, fertility: 1.6265, happy: 6.816, dataYear: 2025 },
+        { code: "BRA", name: "巴西", iso2: "BR", region: "Latin America & Caribbean", income: "Upper middle income", population: 212812405, births: 2582053, gdpIntl: 23433, gdpFeel: 81070, life: 76.0, school: 8.0, fertility: 1.614, happy: 6.634, dataYear: 2025 },
+        { code: "MEX", name: "墨西哥", iso2: "MX", region: "Latin America & Caribbean", income: "Upper middle income", population: 131946900, births: 2040427, gdpIntl: 25868, gdpFeel: 89495, life: 75.3, school: 10.2, fertility: 1.892, happy: 6.972, dataYear: 2025 },
+        { code: "KEN", name: "肯尼亚", iso2: "KE", region: "Sub-Saharan Africa", income: "Lower middle income", population: 57532493, births: 1551536, gdpIntl: 7016, gdpFeel: 24272, life: 63.8, school: 6.7, fertility: 3.167, happy: 4.674, dataYear: 2025 },
+        { code: "JPN", name: "日本", iso2: "JP", region: "East Asia & Pacific", income: "High income", population: 123366734, births: 703190, gdpIntl: 55422, gdpFeel: 191738, life: 84.0, school: 12.8, fertility: 1.15, happy: 6.13, dataYear: 2025 },
+        { code: "GBR", name: "英国", iso2: "GB", region: "Europe & Central Asia", income: "High income", population: 69487000, births: 687365, gdpIntl: 64606, gdpFeel: 223513, life: 81.4, school: 12.9, fertility: 1.551, happy: 6.694, dataYear: 2025 },
+        { code: "DEU", name: "德国", iso2: "DE", region: "Europe & Central Asia", income: "High income", population: 83491249, births: 676279, gdpIntl: 75407, gdpFeel: 260877, life: 80.8, school: 13.1, fertility: 1.36, happy: 6.882, dataYear: 2025 },
+        { code: "KOR", name: "韩国", iso2: "KR", region: "East Asia & Pacific", income: "High income", population: 51684564, births: 242917, gdpIntl: 63125, gdpFeel: 218387, life: 83.6, school: 13.7, fertility: 0.748, happy: 6.04, dataYear: 2025 }
+      ];
+
+      var STAGES = [
+        {
+          name: "桃李之年", age: 20,
+          context: "{name}人均 GDP（PPP）{gdp} 国际元，平均受教育 {school} 年，预期寿命 {life} 岁。",
+          question: "20 岁，站在成年的入口。你先做什么？",
+          options: ["继续深造，拿一张文凭", "尽早工作，先攒身份资本", "去陌生城市，找弱连接"],
+          outcomes: [
+            "你进入教育体系。{school} 年的教育期待，让你又读了几年书——那是推迟进入劳动力市场的缓冲。",
+            "你早早进入职场。人均 GDP {gdp} 国际元的地方，机会并不宽裕，但你更早攒下身份资本。",
+            "你去了陌生城市。弱连接开始发挥作用——此后的贵人往往来自这里。"
+          ],
+          delta: [{ capital: 2, career: 1 }, { career: 2, capital: 1 }, { relation: 2, capital: 1 }]
+        },
+        {
+          name: "而立之年", age: 30,
+          context: "{name}预期寿命 {life} 岁，生活满意度 {happy}/10。社会开始问你：立住了吗？",
+          question: "30 岁，而立之年。你要先把什么立起来？",
+          options: ["把事业放在第一位", "把关系与家庭放在第一位", "换一条路，重新出发"],
+          outcomes: [
+            "你选择立业。头十年的工资增长已发生大半，这里的薪资曲线开始奖励你的坚持。",
+            "你选择立家。关系成为你最大的身份资本，但它从来不以工资计算。",
+            "你换了赛道。三十岁不是新的二十岁，但你用之前的资本买了第二次入场券。"
+          ],
+          delta: [{ career: 2, capital: 1 }, { relation: 2, happy: 1 }, { capital: 2, career: 1 }]
+        },
+        {
+          name: "不惑之年", age: 40,
+          context: "{name}的总和生育率是 {fertility}，你身边的世界和二十岁时完全不同。",
+          question: "40 岁，不惑之年。你开始分清什么能改，什么是时代给的。",
+          options: ["守住已经得到的东西", "投资一个新的技能", "把时间还给家人和自己"],
+          outcomes: [
+            "守成让你稳定，但时间从不停止。",
+            "你重新学习。可塑性虽不如二十几岁，但这一次你更清楚为何而学。",
+            "你把时间还给人。回看二十岁，你终于明白哪些账单不必结算。"
+          ],
+          delta: [{ happy: 1 }, { capital: 2, career: 1 }, { relation: 2, happy: 1 }]
+        },
+        {
+          name: "知命之年", age: 50,
+          context: "{name}预期寿命 {life} 岁，你已经走过了人生刻度的一半。",
+          question: "50 岁，知命之年。接下来十年交给什么？",
+          options: ["做长期主义者", "再赌一次", "把经验传给年轻人"],
+          outcomes: [
+            "你接受了自己的边界，也接受了时代给的牌。长期主义开始给出回报。",
+            "你再赌一次。不是为了证明，而是不想在古稀之年后悔。",
+            "你成了别人的路标。你终于明白，弱连接也曾这样照亮过你。"
+          ],
+          delta: [{ happy: 1, relation: 1 }, { capital: 1, career: 1 }, { relation: 2, capital: 1 }]
+        },
+        {
+          name: "花甲之年", age: 60,
+          context: "在 {name}，人均 GDP 体感约 ¥{gdpFeel}。你已走到花甲，开始盘点一生。",
+          question: "60 岁，花甲之年。你最想留下什么？",
+          options: ["一份还在运转的事业", "一段被好好经营的关系", "一个关于自己的故事"],
+          outcomes: [
+            "事业还在运转，它替你记住了那些没说出口的决定。",
+            "关系被好好经营。你发现它才是二十岁时最该存下的身份资本。",
+            "你把一生写成了故事。故事不一定宏大，但足够诚实。"
+          ],
+          delta: [{ career: 1, capital: 1 }, { relation: 2, happy: 1 }, { capital: 2, happy: 1 }]
+        },
+        {
+          name: "古稀之年", age: 70,
+          context: "70 岁，古稀之年。{name}预期寿命 {life} 岁，你已走在统计曲线之外。",
+          question: "如果现在对二十岁的自己说一句话，你会说什么？",
+          options: ["别怕，选择没有那么重", "早一点开始，早一点犯错", "你不必成为谁期待的样子"],
+          outcomes: [
+            "你说完这句，镜头沉默了几秒。时间给了最宽容的回答。",
+            "你笑了：有些事确实不该拖到三十岁，但新模式也是从错误里长出来的。",
+            "你说完这句，终于和二十岁的自己和解。"
+          ],
+          delta: [{ happy: 2 }, { capital: 1, happy: 1 }, { happy: 2, relation: 1 }]
+        }
       ];
 
       var list = FALLBACK;
+      var currentCountry = null;
+      var stageIndex = 0;
+      var state = { career: 1, relation: 1, capital: 1, happy: 1 };
+      var path = [];
+
+      var drawView = document.getElementById("drawView");
+      var lifeView = document.getElementById("lifeView");
+      var reportView = document.getElementById("reportView");
       var btn = document.getElementById("drawBtn");
       var box = document.getElementById("drawBox");
       var placeholder = document.getElementById("drawPlaceholder");
       var cta = document.getElementById("cta");
+      var restartBtn = document.getElementById("restartBtn");
+      var lifeCountry = document.getElementById("lifeCountry");
+      var lifeStage = document.getElementById("lifeStage");
+      var lifeTrack = document.getElementById("lifeTrack");
+      var lifeContext = document.getElementById("lifeContext");
+      var lifeQuestion = document.getElementById("lifeQuestion");
+      var lifeOptions = document.getElementById("lifeOptions");
+      var lifeResult = document.getElementById("lifeResult");
+      var reportBox = document.getElementById("reportBox");
 
       var REGION_ZH = {
-        "East Asia & Pacific": "东亚与太平洋",
-        "Europe & Central Asia": "欧洲与中亚",
-        "Latin America & Caribbean": "拉美与加勒比",
-        "Middle East & North Africa": "中东与北非",
-        "Middle East, North Africa, Afghanistan & Pakistan": "中东与北非",
-        "North America": "北美",
-        "South Asia": "南亚",
-        "Sub-Saharan Africa": "撒哈拉以南非洲"
+        "East Asia & Pacific": "东亚与太平洋", "Europe & Central Asia": "欧洲与中亚",
+        "Latin America & Caribbean": "拉美与加勒比", "Middle East & North Africa": "中东与北非",
+        "Middle East, North Africa, Afghanistan & Pakistan": "中东与北非", "North America": "北美",
+        "South Asia": "南亚", "Sub-Saharan Africa": "撒哈拉以南非洲"
       };
       var INCOME_ZH = {
-        "High income": "高收入",
-        "Upper middle income": "中高收入",
-        "Lower middle income": "中低收入",
-        "Low income": "低收入"
+        "High income": "高收入", "Upper middle income": "中高收入",
+        "Lower middle income": "中低收入", "Low income": "低收入"
       };
       var displayNames = null;
       try {
         if (typeof Intl !== "undefined" && Intl.DisplayNames) {
           displayNames = new Intl.DisplayNames(["zh-CN"], { type: "region" });
         }
-      } catch (e) {
-        displayNames = null;
-      }
+      } catch (e) { displayNames = null; }
 
       function displayName(c) {
         if (c.name) return c.name;
@@ -248,52 +288,39 @@
         }
         return n;
       }
-
-      function regionZh(v) {
-        v = (v || "").trim();
-        return REGION_ZH[v] || v;
-      }
-      function incomeZh(v) {
-        v = (v || "").trim();
-        return INCOME_ZH[v] || v;
-      }
-
-      function fmtInt(v) {
-        return v === null || v === undefined ? "—" : Math.round(v).toLocaleString("zh-CN");
-      }
-
-      function fmt1(v) {
-        return v === null || v === undefined ? "—" : Number(v).toFixed(1);
-      }
-
+      function regionZh(v) { v = (v || "").trim(); return REGION_ZH[v] || v; }
+      function incomeZh(v) { v = (v || "").trim(); return INCOME_ZH[v] || v; }
+      function fmtInt(v) { return v === null || v === undefined ? "—" : Math.round(v).toLocaleString("zh-CN"); }
+      function fmt1(v) { return v === null || v === undefined ? "—" : Number(v).toFixed(1); }
       function fmtPop(v) {
         if (!v) return "—";
         return v >= 1e8 ? (v / 1e8).toFixed(2) + " 亿" : Math.round(v / 1e4).toLocaleString("zh-CN") + " 万";
       }
-
+      function fill(str, c) {
+        return str
+          .replace(/\{name\}/g, displayName(c))
+          .replace(/\{gdp\}/g, fmtInt(c.gdpIntl))
+          .replace(/\{gdpFeel\}/g, fmtInt(c.gdpFeel))
+          .replace(/\{life\}/g, fmt1(c.life))
+          .replace(/\{school\}/g, fmt1(c.school))
+          .replace(/\{fertility\}/g, fmt1(c.fertility))
+          .replace(/\{happy\}/g, fmt1(c.happy));
+      }
       function flattenRows(master) {
         return master.countries.map(function (row) {
           var m = row.metrics || {};
           var yrs = row.metric_years || {};
           return {
-            code: row.iso3,
-            iso2: row.iso2,
-            nameEn: row.name_en || row.nameEn,
-            region: row.region,
-            income: row.income_level || row.income,
-            population: m.population,
-            births: m.estimated_annual_births,
-            gdpIntl: m.gdp_ppp_current,
-            gdpFeel: m.gdp_ppp_rmb_feel,
-            life: m.life_exp_total,
-            school: m.mean_schooling_years,
-            fertility: m.fertility_rate,
-            happy: m.life_satisfaction,
+            code: row.iso3, iso2: row.iso2, nameEn: row.name_en || row.nameEn,
+            region: row.region, income: row.income_level || row.income,
+            population: m.population, births: m.estimated_annual_births,
+            gdpIntl: m.gdp_ppp_current, gdpFeel: m.gdp_ppp_rmb_feel,
+            life: m.life_exp_total, school: m.mean_schooling_years,
+            fertility: m.fertility_rate, happy: m.life_satisfaction,
             dataYear: yrs.population || row.dataYear
           };
         });
       }
-
       function buildInsight(c) {
         var parts = [];
         var g = c.gdpIntl;
@@ -308,6 +335,24 @@
         else if (c.happy !== null && c.happy !== undefined && c.happy >= 6.5) parts.push("生活满意度较高，起点更温和");
         return "起点解读：" + (parts.join("；") || "这是一个需要自己找答案的起点") + "。";
       }
+      function chipsHtml(s) {
+        return '<div class="chips"><span>事业 ' + s.career + '</span><span>关系 ' + s.relation +
+          '</span><span>身份资本 ' + s.capital + '</span><span>幸福感 ' + s.happy + '</span></div>';
+      }
+      function adjustDelta(delta, c) {
+        var d = {};
+        var income = c.gdpIntl >= 40000 ? 1.15 : (c.gdpIntl > 0 && c.gdpIntl <= 6000 ? 0.85 : 1);
+        Object.keys(delta).forEach(function (key) {
+          var v = delta[key];
+          if (key === "career" && c.gdpIntl > 0 && c.gdpIntl <= 6000) v = v * 0.8;
+          if (key === "capital") v = v * income;
+          if (key === "relation" && c.fertility >= 4) v = v * 1.1;
+          if (key === "happy" && c.happy !== null && c.happy !== undefined) v = v * (c.happy >= 6 ? 1.1 : 0.9);
+          d[key] = Math.max(1, Math.round(v));
+        });
+        return d;
+      }
+      function clamp(v) { return Math.max(0, Math.min(10, v)); }
 
       function pick() {
         var total = list.reduce(function (s, c) { return s + (c.births || c.population || 1); }, 0);
@@ -320,6 +365,7 @@
       }
 
       function render(c) {
+        currentCountry = c;
         placeholder.hidden = true;
         var name = displayName(c);
         var meta = [regionZh(c.region), incomeZh(c.income)].filter(Boolean).join(" · ");
@@ -336,19 +382,107 @@
           '</div>' +
           '<div class="result-foot">体感 ¥' + fmtInt(c.gdpFeel) + ' · 生育率 ' + fmt1(c.fertility) + ' · 数据年份 ' + (c.dataYear || "—") + '</div>' +
           '<div class="result-insight">' + buildInsight(c) + '</div>';
-        cta.href = "index.html?country=" + encodeURIComponent(c.code) + "#experience";
+        cta.disabled = false;
         cta.classList.add("ready");
         btn.textContent = "换一个国家";
       }
 
+      function renderStage() {
+        var s = STAGES[stageIndex];
+        var c = currentCountry;
+        lifeCountry.textContent = displayName(c);
+        lifeStage.textContent = s.name + " · " + s.age + " 岁";
+        lifeTrack.innerHTML = STAGES.map(function (item, i) {
+          var cls = i === stageIndex ? "current" : (i < stageIndex ? "done" : "");
+          return '<b class="' + cls + '">' + item.age + '</b>';
+        }).join("");
+        lifeContext.textContent = fill(s.context, c);
+        lifeQuestion.textContent = s.question;
+        lifeOptions.innerHTML = "";
+        s.options.forEach(function (label, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.textContent = label;
+          b.addEventListener("click", function () { choose(i); });
+          lifeOptions.appendChild(b);
+        });
+        lifeResult.hidden = true;
+        lifeResult.innerHTML = "";
+      }
+
+      function choose(index) {
+        var s = STAGES[stageIndex];
+        var c = currentCountry;
+        var delta = adjustDelta(s.delta[index], c);
+        Object.keys(delta).forEach(function (key) { state[key] = clamp(state[key] + delta[key]); });
+        path.push({ age: s.age, stage: s.name, choice: s.options[index] });
+
+        var buttons = lifeOptions.querySelectorAll("button");
+        buttons.forEach(function (b) { b.disabled = true; });
+
+        var isLast = stageIndex === STAGES.length - 1;
+        lifeResult.hidden = false;
+        lifeResult.innerHTML =
+          "<strong>" + (s.age + 10) + " 岁回访</strong>" +
+          "<div>" + fill(s.outcomes[index], c) + "</div>" +
+          chipsHtml(state) +
+          '<button type="button" class="next-btn" id="nextBtn">' + (isLast ? "生成回访报告" : "进入下一个十年") + "</button>";
+        document.getElementById("nextBtn").addEventListener("click", function () {
+          if (isLast) renderReport();
+          else { stageIndex += 1; renderStage(); }
+        });
+      }
+
+      function renderReport() {
+        var c = currentCountry;
+        var name = displayName(c);
+        var note;
+        if (state.happy >= 8) note = "这一生未必最耀眼，但你学会了和时间做朋友。";
+        else if (state.capital >= 8) note = "你把选择存成了资本，时间最终给出了利息。";
+        else if (state.relation >= 8) note = "你最在意的不是履历，而是那些愿意接住你的人。";
+        else note = "你把一生走成了自己的单行道，没有标准答案。";
+
+        reportBox.innerHTML =
+          "<h2>人生回访报告 · " + name + "</h2>" +
+          "<p>你从 20 岁出发，走过桃李、而立、不惑、知命、花甲、古稀六个阶段。</p>" +
+          '<p class="report-path">' + path.map(function (p) { return p.age + "岁 " + p.choice; }).join("　→　") + "</p>" +
+          chipsHtml(state) +
+          '<p class="report-note">「' + note + "」</p>" +
+          "<p>数据年份：" + (c.dataYear || "—") + " · World Bank / WHO / OWID</p>";
+        lifeView.hidden = true;
+        reportView.hidden = false;
+      }
+
+      function startLife() {
+        if (!currentCountry || cta.disabled) return;
+        drawView.hidden = true;
+        reportView.hidden = true;
+        lifeView.hidden = false;
+        stageIndex = 0;
+        state = { career: 1, relation: 1, capital: 1, happy: 1 };
+        path = [];
+        renderStage();
+      }
+
+      function restart() {
+        reportView.hidden = true;
+        drawView.hidden = false;
+        cta.disabled = true;
+        cta.classList.remove("ready");
+        btn.textContent = "抽取出生地";
+        placeholder.hidden = false;
+        box.innerHTML = '<span class="placeholder" id="drawPlaceholder">点击下方按钮，抽取你的出生地</span>';
+        placeholder = document.getElementById("drawPlaceholder");
+        currentCountry = null;
+      }
+
       btn.addEventListener("click", function () { render(pick()); });
+      cta.addEventListener("click", startLife);
+      restartBtn.addEventListener("click", restart);
 
       var embedded = window.COUNTRIES_MASTER;
       if (embedded && Array.isArray(embedded.countries) && embedded.countries.length) {
-        list = embedded.countries.map(function (c) {
-          c.code = c.code || c.iso3;
-          return c;
-        });
+        list = embedded.countries.map(function (c) { c.code = c.code || c.iso3; return c; });
       } else if (typeof fetch === "function" && location.protocol !== "file:") {
         fetch("assets/countries_master.json")
           .then(function (r) { return r.ok ? r.json() : null; })
