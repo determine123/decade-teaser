@@ -100,6 +100,8 @@
     .doc-sub { font-size: 10px; color: #8b91a1; }
     .doc-talents { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 4px 0 5px; font-size: 9px; color: #8b91a1; }
     .doc-talents b { font-weight: 500; color: #24409b; border: 1px solid #cdd5e8; border-radius: 999px; padding: 1px 5px; }
+    .theme { font-size: 9px; color: #a4aab8; }
+
     .rep-talents { font-size: 10px; color: #6b6455; margin: 2px 0 6px; }
 
     .doc-place { margin: 7px 0 0; font-size: 12px; color: #24409b; line-height: 1.5; font-weight: 500; }
@@ -317,7 +319,7 @@
       <div class="rule"></div>
 
       <section class="view" id="drawView">
-        <p class="hook" id="hook">同一秒，世上约有 <b id="perSec">4.2</b> 个婴儿出生。<br>抽一张出生登记，<em>看看你的起点</em>。</p>
+        <p class="hook" id="hook">打开这一页后，出生 <b id="counterBorn">0</b> 人 · 离世 <b id="counterDied">0</b> 人。<br>抽一张出生登记，<em>看看你的起点</em>。<br><span class="theme" id="dailyTheme">今日主题 · —</span></p>
         <div class="empty-doc" id="emptyDoc">
           <div class="ghost-form" aria-hidden="true">
             <div><span>姓名</span><i></i></div>
@@ -1613,7 +1615,8 @@
         '<h2 class="rep-h">人生回访报告</h2>' +
         '<p class="rep-sub">' + p.name + " · " + p.birthPlace.phrase +
           (p.trait ? " · 童年「" + p.trait.name + "」" : "") + " · 从出生走到最后</p>" +
-        '<p class="rep-talents">命签：' + (window.LifeEngine.talentNames(p.talents).join(" · ") || "无") + "</p>" +
+        '<p class="rep-talents">命签：' + (window.LifeEngine.talentNames(p.talents).join(" · ") || "无") +
+          " · 止于「" + window.LifeEngine.causeOfDeath(p.row, p.seed || 1, ADV ? ADV.lifespan : p.life, p.gender) + "」</p>" +
         barsHtml() +
         '<p class="rep-luck">按你所在国家的死亡率曲线，加上这一生的选择，你大约会活到 <b>' + f1(life) + " 岁</b>；" +
           row.zh + "的平均是 " + f1(row.le) + " 岁，世界平均 73.0 岁。" + (rankLife ? (rankLife.belowPct >= 50 ? "比全球 " + rankLife.belowPct + "% 的国家更长寿。" : "只比全球 " + rankLife.belowPct + "% 的国家更长寿。") : "") + "</p>" +
@@ -1975,7 +1978,17 @@
     /* =========================================================
        7. 交互入口
        ========================================================= */
-    el("perSec").textContent = (WORLD_BIRTHS / SECONDS_PER_YEAR).toFixed(1);
+    /* 实时计数器：从打开页面算起，全球约每秒 4.3 人出生、1.8 人离世 */
+    var pageOpenAt = Date.now();
+    function updateCounters() {
+      var sec = Math.max(0, (Date.now() - pageOpenAt) / 1000);
+      var jitter = 0.95 + Math.random() * 0.1;
+      el("counterBorn").textContent = Math.floor(sec * 4.3 * jitter).toLocaleString();
+      el("counterDied").textContent = Math.floor(sec * 1.8 * jitter).toLocaleString();
+    }
+    updateCounters();
+    setInterval(updateCounters, 1000);
+    el("dailyTheme").textContent = "今日主题 · " + window.LifeEngine.dailyTheme();
 
     var DRAW_MS = 1500;
 

@@ -290,12 +290,46 @@ function talentStart(ids) {
   return { bars: bars, life: life };
 }
 
+/* 今日主题：同一天所有玩家共享一个词，隔天换一个 */
+var THEME_WORDS = ['家人','故乡','童年','路上','选择','机会','错过','重逢','离别','身体','名字','天气','城市','乡村','工作','休息','病','老','海','雨','风','黎明','黄昏','记忆'];
+function dailyTheme(d) {
+  var date = d || new Date();
+  var key = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
+  var hash = 7;
+  for (var i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) % 2147483647;
+  return THEME_WORDS[hash % THEME_WORDS.length];
+}
+
+/* 死因推演：按年龄段基础权重，再用国家真实指标修正；由 seed + 寿数确定性得到 */
+function causeOfDeath(row, seed, age, gender) {
+  var w;
+  if (age < 1) w = { 围产期问题: 50, 先天异常: 20, 感染性疾病: 20, 事故: 10 };
+  else if (age < 5) w = { 感染性疾病: 35, 事故: 25, 营养不良: 20, 先天异常: 20 };
+  else if (age < 15) w = { 事故: 35, 感染性疾病: 30, 癌症: 12, 其他: 23 };
+  else if (age < 30) w = { 事故: 38, 自杀: 14, 感染性疾病: 12, 其他: 36 };
+  else if (age < 50) w = { 慢性病: 24, 事故: 20, 自杀: 12, 感染性疾病: 12, 其他: 32 };
+  else if (age < 70) w = { 心血管病: 32, 癌症: 28, 糖尿病: 10, 呼吸系统病: 8, 其他: 22 };
+  else w = { 心血管病: 38, 癌症: 24, 呼吸系统病: 12, 中风: 10, 其他: 16 };
+  var u5 = row.u5 || 3, road = row.road || 10, smk = row.smk || 20, suic = row.suic || 10;
+  if (u5 > 25 && w['感染性疾病']) w['感染性疾病'] *= Math.min(2.5, u5 / 20);
+  if (road > 15 && w['事故']) w['事故'] *= Math.min(2.2, road / 15);
+  if (smk > 25 && w['癌症']) w['癌症'] *= Math.min(2, smk / 22);
+  if (suic > 10 && w['自杀']) w['自杀'] *= Math.min(2, suic / 10);
+  if (gender === '女' && age >= 20 && age < 45 && (row.mmr || 0) > 100) w['孕产并发症'] = Math.min(16, row.mmr / 60);
+  var keys = Object.keys(w), total = 0, i;
+  for (i = 0; i < keys.length; i++) total += w[keys[i]];
+  var point = (((seed >>> 0) + age * 97) % 100000) / 100000 * total;
+  for (i = 0; i < keys.length; i++) { point -= w[keys[i]]; if (point <= 0) return keys[i]; }
+  return keys[keys.length - 1];
+}
+
 window.LifeEngine = {
   FOCUS_OPTIONS: FOCUS_OPTIONS, FOCUS_DEFS: FOCUS_DEFS,
   adaptCountry: adaptCountry, adaptProfile: adaptProfile,
   lifespanOf: lifespanOf, advanceYear: advanceYear,
   yearEvents: yearEvents, decadeRecap: decadeRecap, buildReport: buildReport,
-  talentPull: talentPull, talentNames: talentNames, talentStart: talentStart
+  talentPull: talentPull, talentNames: talentNames, talentStart: talentStart,
+  dailyTheme: dailyTheme, causeOfDeath: causeOfDeath
 };
 """
 

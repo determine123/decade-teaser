@@ -66,6 +66,7 @@ focusBox.children = ['career', 'steady', 'family', 'health'].map(k => {
 const ctx = {
   console, Math, Date, JSON, String, Number, Object, Array, RegExp, parseInt, parseFloat, isNaN,
   setTimeout: setTimeoutStub, clearTimeout: clearTimeoutStub,
+  setInterval() { return 0; }, clearInterval() {},
   requestAnimationFrame() {}, cancelAnimationFrame() {},
   location: { search: '?iso=CHN', href: 'https://example.test/card.html' },
   navigator: { userAgent: 'node' },
