@@ -229,11 +229,73 @@ function buildReport(st, c) {
   };
 }
 
+/* ============================================================
+   出生天赋签：参考 VickScarlet/lifeRestart 的分级权重 + 互斥 + 条件触发
+   ============================================================ */
+var TALENTS = [
+  { id: 'tough', name: '韧性强', good: true, grade: 0, w: 1.2, bars: { happy: 2 }, life: 0.4 },
+  { id: 'solid', name: '底子好', good: true, grade: 0, w: 1.0, need: function (r) { return (r.u5 || 3) < 12; }, bars: { capital: 3 }, life: 0.6 },
+  { id: 'openmind', name: '心宽', good: true, grade: 0, w: 1.0, need: function (r) { return (r.happy || 5) >= 5.5; }, bars: { happy: 3 } },
+  { id: 'weak', name: '先天体弱', good: false, grade: 0, w: 1.1, exclude: 'solid', need: function (r) { return (r.u5 || 3) >= 25; }, bars: { capital: -5 }, life: -1.6 },
+  { id: 'poor', name: '家境清寒', good: false, grade: 0, w: 1.2, exclude: 'wealthy', need: function (p) { return p.quintile <= 2; }, bars: { capital: -4, career: -2 } },
+  { id: 'earlymind', name: '早慧', good: true, grade: 1, w: 1.0, exclude: 'slowstart', need: function (r) { return (r.tert || 0) > 30 || (r.school || 0) > 8; }, bars: { career: 4, happy: -1 } },
+  { id: 'network', name: '人脉广', good: true, grade: 1, w: 1.0, need: function (p) { return !!p.urban; }, bars: { relation: 4 } },
+  { id: 'wealthy', name: '家底厚', good: true, grade: 1, w: 0.9, exclude: 'poor', need: function (p) { return p.quintile >= 4; }, bars: { capital: 5, career: 1 } },
+  { id: 'strain', name: '慢性劳损', good: false, grade: 1, w: 1.0, need: function (r) { return (r.gdp || 0) >= 25000; } },
+  { id: 'earlyloss', name: '早年失怙', good: false, grade: 1, w: 0.7, bars: { relation: -3, happy: -2 } },
+  { id: 'blindbox', name: '命运盲盒', good: true, grade: 2, w: 0.6, replacement: ['lucky', 'swing'] },
+  { id: 'lucky', name: '小幸运', good: true, grade: 2, w: 0.5, exclude: 'swing', bars: { happy: 4, capital: 2 }, life: 0.5 },
+  { id: 'swing', name: '大起大落', good: false, grade: 2, w: 0.5, exclude: 'lucky', bars: { career: -3, happy: 3 } },
+  { id: 'slowstart', name: '大器晚成', good: true, grade: 2, w: 0.5, exclude: 'earlymind', bars: { career: -2, capital: 2 } }
+];
+function talentPull(row, seed, simpleProfile) {
+  var rnd = (seed >>> 0) || 1;
+  function next() { rnd = (rnd * 1664525 + 1013904223) >>> 0; return rnd / 4294967296; }
+  var harsh = (row.u5 || 3) >= 25;
+  var rich = (row.gdp || 0) >= 25000;
+  var rates = [harsh ? 0.72 : rich ? 0.53 : 0.58, harsh ? 0.23 : 0.30, rich ? 0.20 : harsh ? 0.05 : 0.12];
+  var picked = [];
+  for (var slot = 0; slot < 2; slot++) {
+    var roll = next(), grade = roll < rates[0] ? 0 : roll < rates[0] + rates[1] ? 1 : 2;
+    var pool = TALENTS.filter(function (t) {
+      if (t.replacement || picked.indexOf(t.id) >= 0) return false;
+      if (picked.some(function (id) { var o = TALENTS.filter(function (x) { return x.id === id; })[0]; return t.exclude === id || (o && o.exclude === t.id); })) return false;
+      if (t.need && !t.need(simpleProfile || {}, row)) return false;
+      return true;
+    });
+    var byGrade = pool.filter(function (t) { return t.grade === grade; });
+    var list = byGrade.length ? byGrade : pool;
+    if (!list.length) continue;
+    var total = list.reduce(function (a, t) { return a + t.w; }, 0), point = next() * total, chosen = list[0];
+    for (var i = 0; i < list.length; i++) { point -= list[i].w; if (point <= 0) { chosen = list[i]; break; } }
+    if (chosen.replacement) {
+      var chain = chosen.replacement.map(function (id) { return TALENTS.filter(function (t) { return t.id === id; })[0]; }).filter(Boolean);
+      if (chain.length) chosen = chain[Math.floor(next() * chain.length) % chain.length];
+    }
+    picked.push(chosen.id);
+  }
+  return picked;
+}
+function talentNames(ids) {
+  return (ids || []).map(function (id) { var t = TALENTS.filter(function (x) { return x.id === id; })[0]; return t ? t.name : ''; }).filter(Boolean);
+}
+function talentStart(ids) {
+  var bars = {}, life = 0;
+  (ids || []).forEach(function (id) {
+    var t = TALENTS.filter(function (x) { return x.id === id; })[0];
+    if (!t) return;
+    Object.keys(t.bars || {}).forEach(function (k) { bars[k] = (bars[k] || 0) + t.bars[k]; });
+    life += t.life || 0;
+  });
+  return { bars: bars, life: life };
+}
+
 window.LifeEngine = {
   FOCUS_OPTIONS: FOCUS_OPTIONS, FOCUS_DEFS: FOCUS_DEFS,
   adaptCountry: adaptCountry, adaptProfile: adaptProfile,
   lifespanOf: lifespanOf, advanceYear: advanceYear,
-  yearEvents: yearEvents, decadeRecap: decadeRecap, buildReport: buildReport
+  yearEvents: yearEvents, decadeRecap: decadeRecap, buildReport: buildReport,
+  talentPull: talentPull, talentNames: talentNames, talentStart: talentStart
 };
 """
 
